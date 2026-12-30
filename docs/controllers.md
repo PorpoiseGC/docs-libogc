@@ -1,76 +1,66 @@
-# Read controllers
+# Controllers
 
-Read the buttons, sticks and triggers of up to four controllers, and make them rumble. The functions are in [`ogc/pad.h`](api/pad.md).
+Read buttons, sticks and triggers, make a controller rumble, and support up to four players. The [controller reference](api/pad.md) lists every function.
 
-Each program on this page is a whole `main.c`. It uses `screen.h` and the Makefile from [Getting started](getting-started.md#build-a-program).
+Call `PAD_Init` once when the program starts, and `PAD_ScanPads` once in each frame, as in [The main loop](main-loop.md). The number in the calls below is the port. Ports count from 0, so port 1 on the console is 0.
 
-## Read the buttons and the sticks
+## React to a button
 
-Call `PAD_Init` once. Then call `PAD_ScanPads` once in each frame, before you ask for anything else. This program counts presses of A and shows the main stick:
+`PAD_ButtonsDown` has the buttons that went down since the frame before. `PAD_ButtonsHeld` has the buttons that are down now:
 
-```c buttons.c
-#include "screen.h"
+```c
+if (PAD_ButtonsDown(0) & PAD_BUTTON_A)
+	coins++;
+shield = PAD_ButtonsHeld(0) & PAD_BUTTON_B;
+```
 
+Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld)
+
+The buttons are `PAD_BUTTON_A`, `B`, `X`, `Y` and `START`, and `PAD_TRIGGER_Z`, `L` and `R`. The D-pad is `PAD_BUTTON_UP`, `DOWN`, `LEFT` and `RIGHT`.
+
+To keep the buttons in a variable, use a `u32`. libogc returns a `u16`, but libogc2 has more buttons, so the same code then works with both.
+
+## Move with a stick
+
+`PAD_StickX` and `PAD_StickY` return a number from -128 to 127. Right and up are positive. A stick that nobody touches seldom returns exactly 0, so ignore small numbers:
+
+```c
 #define DEAD_ZONE 15
 
-// A stick that nobody touches seldom reads exactly 0.
 static int without_drift(int value)
 {
 	return value > -DEAD_ZONE && value < DEAD_ZONE ? 0 : value;
 }
-
-int main(void)
-{
-	int presses = 0;
-
-	start_screen();
-	PAD_Init();
-
-	while (SYS_MainLoop()) {
-		VIDEO_WaitVSync();
-		PAD_ScanPads();
-
-		u32 pressed = PAD_ButtonsDown(0);
-		u32 held = PAD_ButtonsHeld(0);
-
-		if (pressed & PAD_BUTTON_START)
-			break;
-		if (pressed & PAD_BUTTON_A)
-			presses++;
-
-		printf("\x1b[2;0H");
-		printf("  A was pressed %d times\n", presses);
-		printf("  B is %s\n", held & PAD_BUTTON_B ? "held    " : "not held");
-		printf("  Stick: %4d, %4d\n", without_drift(PAD_StickX(0)), without_drift(PAD_StickY(0)));
-		printf("  Left trigger: %3d\n", PAD_TriggerL(0));
-	}
-	return 0;
-}
 ```
 
-The number in each call is the port, from 0 to 3. `\x1b[2;0H` moves the text cursor to line 2, so that each frame writes over the one before.
+On the screen `y` grows downwards, so subtract it:
 
-| Function | Returns |
-| --- | --- |
-| `PAD_ButtonsDown` | The buttons that went down since the scan before |
-| `PAD_ButtonsHeld` | The buttons that are down now |
-| `PAD_ButtonsUp` | The buttons that were let go since the scan before |
-| `PAD_StickX`, `PAD_StickY` | The main stick, from -128 to 127. Right and up are positive |
-| `PAD_SubStickX`, `PAD_SubStickY` | The C-stick, in the same way |
-| `PAD_TriggerL`, `PAD_TriggerR` | How far a trigger is pulled, from 0 to 255 |
+```c
+x += without_drift(PAD_StickX(0)) / 16;
+y -= without_drift(PAD_StickY(0)) / 16;
+```
 
-- **Scan once in each frame.** A second `PAD_ScanPads` in the same frame clears `PAD_ButtonsDown`, and the press is lost.
-- **A press can show up in two frames.** When a controller has no new data, `PAD_ButtonsDown` keeps its answer from the scan before. Where that matters, compare `PAD_ButtonsHeld` with its value in the frame before.
-- **Keep buttons in a `u32`.** libogc returns a `u16`, but libogc2 has more buttons, so the same code then works with both.
-- **`PAD_TRIGGER_L` and `PAD_TRIGGER_R` are the clicks** at the end of the pull. Use `PAD_TriggerL` and `PAD_TriggerR` to react earlier.
+Reference: [`PAD_StickX`](api/pad.md#pad_stickx), [`PAD_StickY`](api/pad.md#pad_sticky)
 
-## Move through a menu with the stick or the D-pad
+`PAD_SubStickX` and `PAD_SubStickY` do the same for the yellow C-stick.
 
-libogc reports the stick only as numbers. Remember where the stick was in the frame before, so that one push counts as one press:
+## Read a trigger
 
-```c menu.c
-#include "screen.h"
+A trigger has two parts. `PAD_TriggerL` and `PAD_TriggerR` return how far it is pulled, from 0 to 255. `PAD_TRIGGER_L` and `PAD_TRIGGER_R` are the clicks at the end:
 
+```c
+int speed = PAD_TriggerR(0) / 32;
+if (PAD_ButtonsDown(0) & PAD_TRIGGER_R)
+	printf("\x1b[9;0H  The right trigger is all the way in\n");
+```
+
+Reference: [`PAD_TriggerR`](api/pad.md#pad_triggerr), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
+
+## Move through a menu
+
+A menu should move one row for each push, with the D-pad or the stick. libogc reports the stick only as numbers, so turn both into one direction:
+
+```c
 #define PUSHED 64 // half way
 
 // The D-pad and the stick together: -1 for up, 1 for down, 0 for neither.
@@ -85,112 +75,79 @@ static int direction(void)
 		return 1;
 	return 0;
 }
+```
 
-int main(void)
-{
-	const char *items[] = { "New game", "Continue", "Options" };
-	int row = 0, before = 0;
+Reference: [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld), [`PAD_StickY`](api/pad.md#pad_sticky)
 
-	start_screen();
-	PAD_Init();
+Then compare it with the direction in the frame before:
 
-	while (SYS_MainLoop()) {
-		VIDEO_WaitVSync();
-		PAD_ScanPads();
-		if (PAD_ButtonsDown(0) & PAD_BUTTON_START)
-			break;
-
-		int now = direction();
-		if (now != before && row + now >= 0 && row + now < 3)
-			row += now;
-		before = now;
-
-		printf("\x1b[2;0H");
-		for (int i = 0; i < 3; i++)
-			printf("  %c %s\n", i == row ? '>' : ' ', items[i]);
-	}
-	return 0;
-}
+```c
+int now = direction();
+if (now != before && row + now >= 0 && row + now < 3)
+	row += now;
+before = now;
 ```
 
 ## Make a controller rumble
 
-The motor runs from `PAD_MOTOR_RUMBLE` until you stop it, so count the frames yourself. This program rumbles for a third of a second when the player presses A:
+The motor runs until you stop it, so count the frames. `rumble` is an `int` that keeps its value between frames:
 
-```c rumble.c
-#include "screen.h"
-
-int main(void)
-{
-	int frames_left = 0;
-
-	start_screen();
-	PAD_Init();
-
-	while (SYS_MainLoop()) {
-		VIDEO_WaitVSync();
-		PAD_ScanPads();
-
-		u32 pressed = PAD_ButtonsDown(0);
-		if (pressed & PAD_BUTTON_START)
-			break;
-		if (pressed & PAD_BUTTON_A) {
-			frames_left = 20;
-			PAD_ControlMotor(0, PAD_MOTOR_RUMBLE);
-		} else if (frames_left > 0 && --frames_left == 0) {
-			PAD_ControlMotor(0, PAD_MOTOR_STOP);
-		}
-
-		printf("\x1b[2;0H  Rumble: %s\n", frames_left ? "on " : "off");
-	}
+```c
+if (PAD_ButtonsDown(0) & PAD_BUTTON_A) {
+	rumble = 20;
+	PAD_ControlMotor(0, PAD_MOTOR_RUMBLE);
+} else if (rumble > 0 && --rumble == 0) {
 	PAD_ControlMotor(0, PAD_MOTOR_STOP);
-	return 0;
 }
 ```
 
-- **Rumble for at least 12 frames.** The motor needs time to start, and players may not feel less.
-- **Stop the motor when you pause or leave.** The controller does not stop by itself.
-- **A WaveBird has no motor.** `PAD_ControlMotor` does nothing for it, and nothing for an empty port.
+Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ControlMotor`](api/pad.md#pad_controlmotor)
 
-## Find out which ports have a controller
+A motor needs time to start, so players may not feel less than 12 frames. Also stop the motor when the game pauses and before the program ends.
 
-`PAD_ScanPads` returns one bit for each port that sent data in this frame: bit 0 for port 1, up to bit 3 for port 4. The bit of a connected controller can be 0 for a frame. This program calls a port empty only after half a second without data:
+`PAD_ControlMotor` does nothing for a WaveBird, which has no motor, and nothing for an empty port.
 
-```c ports.c
-#include "screen.h"
+## Support more players
 
-#define PATIENCE 30 // frames
+Call the same functions with another port:
 
-int main(void)
-{
-	int silent[PAD_CHANMAX] = { PATIENCE, PATIENCE, PATIENCE, PATIENCE };
-
-	start_screen();
-	PAD_Init();
-
-	while (SYS_MainLoop()) {
-		VIDEO_WaitVSync();
-		u32 answered = PAD_ScanPads();
-
-		printf("\x1b[2;0H");
-		for (int port = 0; port < PAD_CHANMAX; port++) {
-			if (answered & (1 << port))
-				silent[port] = 0;
-			else if (silent[port] < PATIENCE)
-				silent[port]++;
-			printf("  Port %d: %s\n", port + 1, silent[port] < PATIENCE ? "controller" : "empty     ");
-		}
-
-		if (PAD_ButtonsDown(0) & PAD_BUTTON_START)
-			break;
-	}
-	return 0;
+```c
+for (int port = 0; port < PAD_CHANMAX; port++) {
+	if (PAD_ButtonsDown(port) & PAD_BUTTON_A)
+		score[port]++;
 }
 ```
 
-All ports read as empty in the first frames, while libogc asks each port what is there. Do not show "connect a controller" before about half a second has passed.
+Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
 
-## Other things to know
+An empty port has no buttons down, so you do not have to check it first.
 
-- **Hold the sticks still while the program starts.** A controller takes its centre position when it is plugged in or detected. The player can set it again: hold X, Y and START for three seconds.
-- **For the Wii Remote,** use [`wiiuse/wpad.h`](api/wiiuse-wpad.md).
+## Ask for a missing controller
+
+`PAD_ScanPads` returns one bit for each port that has a controller. Bit 0 is port 1. Show the message only after half a second, because the bit of a connected controller can be 0 for a frame, and all ports are empty while the program starts:
+
+```c
+u32 connected = PAD_ScanPads();
+missing = connected & 1 ? 0 : missing + 1;
+if (missing > 30)
+	printf("\x1b[2;0H  Plug a controller into port 1\x1b[K\n");
+```
+
+Reference: [`PAD_ScanPads`](api/pad.md#pad_scanpads)
+
+`missing` is an `int` that counts frames and keeps its value between them.
+
+## If a press gets lost
+
+- **`PAD_ScanPads` runs twice in a frame.** The second call clears `PAD_ButtonsDown`. Call it in one place only.
+- **The program waits for something else,** such as a memory card. A press that begins and ends in that time is not seen. Do slow work in [a thread](threads.md).
+
+## If a press counts twice
+
+When a controller has no new data, `PAD_ButtonsDown` keeps its answer from the scan before. Where that matters, keep `PAD_ButtonsHeld` from the frame before, and compare it with the new one.
+
+## If a stick pulls to one side
+
+A controller takes its center from where the stick is when the console finds it. Let go of the stick, and hold X, Y and START for three seconds to set the center again.
+
+For the Wii Remote, use [`wiiuse/wpad.h`](api/wiiuse-wpad.md).

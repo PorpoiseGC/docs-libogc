@@ -1,4 +1,4 @@
-<!-- Made by tools/generate.mjs. Do not edit: change the headers, or written/. -->
+<!-- Made by tools/generate.mjs from https://github.com/devkitPro/libogc/tree/HEAD/gc . Do not edit: change the headers, or written/. -->
 
 # libogc API reference
 
