@@ -15,7 +15,13 @@ SRC_STATE *src_new(int converter_type, int channels, int *error);
 ### src_callback_new
 
 ```c
-SRC_STATE *src_callback_new(src_callback_t func, int converter_type, int channels, int *error, void *cb_data);
+SRC_STATE *src_callback_new(
+    src_callback_t func,
+    int converter_type,
+    int channels,
+    int *error,
+    void *cb_data
+);
 ```
 
 ### src_delete
@@ -33,7 +39,12 @@ int src_process(SRC_STATE *state, SRC_DATA *data);
 ### src_callback_read
 
 ```c
-long src_callback_read(SRC_STATE *state, double src_ratio, long frames, float *data);
+long src_callback_read(
+    SRC_STATE *state,
+    double src_ratio,
+    long frames,
+    float *data
+);
 ```
 
 ### src_simple
@@ -140,4 +151,16 @@ typedef struct SRC_STATE_tag SRC_STATE;
 
 ```c
 typedef long(* src_callback_t) (void *cb_data, float **data);
+```
+
+### SRC_SINC_BEST_QUALITY and others
+
+```c
+enum {
+    SRC_SINC_BEST_QUALITY = 0,
+    SRC_SINC_MEDIUM_QUALITY = 1,
+    SRC_SINC_FASTEST = 2,
+    SRC_ZERO_ORDER_HOLD = 3,
+    SRC_LINEAR = 4,
+};
 ```

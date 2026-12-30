@@ -9,7 +9,12 @@
 ### KTickTaskStart
 
 ```c
-void KTickTaskStart(KTickTask *t, KTickTaskFn fn, u64 delay_ticks, u64 period_ticks);
+void KTickTaskStart(
+    KTickTask *t,
+    KTickTaskFn fn,
+    u64 delay_ticks,
+    u64 period_ticks
+);
 ```
 
 ### KTickTaskStop
@@ -24,7 +29,7 @@ void KTickTaskStop(KTickTask *t);
 
 ```c
 struct KTickTask {
-    KTickTask *next;
+    KTickTask* next;
     KTickTaskFn fn;
     u64 target;
     u64 period;

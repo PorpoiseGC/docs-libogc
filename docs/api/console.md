@@ -13,7 +13,14 @@ Provides stdio integration for printing to the framebuffer as well as debug prin
 ### CON_Init
 
 ```c
-void CON_Init(void *framebuffer, int xstart, int ystart, int xres, int yres, int stride);
+void CON_Init(
+    void *framebuffer,
+    int xstart,
+    int ystart,
+    int xres,
+    int yres,
+    int stride
+);
 ```
 
 Initializes the console subsystem with given parameters.
@@ -30,7 +37,13 @@ Initializes the console subsystem with given parameters.
 ### CON_InitEx
 
 ```c
-s32 CON_InitEx(GXRModeObj *rmode, s32 conXOrigin, s32 conYOrigin, s32 conWidth, s32 conHeight);
+s32 CON_InitEx(
+    GXRModeObj *rmode,
+    s32 conXOrigin,
+    s32 conYOrigin,
+    s32 conWidth,
+    s32 conHeight
+);
 ```
 
 Initialize stdout console.
@@ -100,7 +113,13 @@ Loads the font into the console.
 ### consoleSetWindow
 
 ```c
-void consoleSetWindow(PrintConsole *console, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+void consoleSetWindow(
+    PrintConsole *console,
+    unsigned int x,
+    unsigned int y,
+    unsigned int width,
+    unsigned int height
+);
 ```
 
 Sets the print window.
@@ -176,7 +195,7 @@ Clears the screen by using iprintf("\\x1b\[2J");.
 ### CONSOLE_ESC
 
 ```c
-#define CONSOLE_ESC(x)
+#define CONSOLE_ESC(x) "\x1b[" #x
 ```
 
 ## Structures

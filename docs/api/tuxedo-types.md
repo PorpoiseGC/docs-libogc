@@ -9,7 +9,7 @@
 ### MK_DUMMY
 
 ```c
-#define MK_DUMMY(_x)
+#define MK_DUMMY(_x) (void)(_x)
 ```
 
 Macro used to explicitly express that a given variable is unused.
@@ -17,7 +17,7 @@ Macro used to explicitly express that a given variable is unused.
 ### MK_STRUCT_ALIGN
 
 ```c
-#define MK_STRUCT_ALIGN(_align)
+#define MK_STRUCT_ALIGN(_align) __attribute__((aligned(_align)))
 ```
 
 Overrides the alignment requirement of a structure.
@@ -28,7 +28,7 @@ Overrides the alignment requirement of a structure.
 ### MK_ASSUME
 
 ```c
-#define MK_ASSUME(_expr)
+#define MK_ASSUME(_expr) do { if (!(_expr)) __builtin_unreachable(); } while (0)
 ```
 
 Hints the compiler to optimize the code using the given expression, which is assumed to always be true.

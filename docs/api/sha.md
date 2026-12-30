@@ -37,7 +37,11 @@ Closes the SHA1 subsystem handlers. This call could be done when exiting your ap
 **Wii only**
 
 ```c
-s32 SHA_Calculate(const void *data, const u32 data_size, void *message_digest);
+s32 SHA_Calculate(
+    const void *data,
+    const u32 data_size,
+    void *message_digest
+);
 ```
 
 Calculates the SHA1 hash of the given data, and puts it in message_digest.
@@ -63,7 +67,11 @@ s32 SHA_InitializeContext(const sha_context *context);
 **Wii only**
 
 ```c
-s32 SHA_Input(const sha_context *context, const void *data, const u32 data_size);
+s32 SHA_Input(
+    const sha_context *context,
+    const void *data,
+    const u32 data_size
+);
 ```
 
 Adds data to the given [`sha_context`](#sha_context) and hashes it.
@@ -81,7 +89,12 @@ Adds data to the given [`sha_context`](#sha_context) and hashes it.
 **Wii only**
 
 ```c
-s32 SHA_Finalize(const sha_context *context, const void *data, const u32 data_size, void *message_digest);
+s32 SHA_Finalize(
+    const sha_context *context,
+    const void *data,
+    const u32 data_size,
+    void *message_digest
+);
 ```
 
 Calculates the final SHA1 hash of the given context and last data, and puts it in message_digest.

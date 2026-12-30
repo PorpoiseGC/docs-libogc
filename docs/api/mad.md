@@ -111,7 +111,14 @@ u32 mad_timer_fraction(mad_timer_t, u32);
 ### mad_timer_string
 
 ```c
-void mad_timer_string(mad_timer_t, s8 *, s8 const *, enum mad_units, enum mad_units, u32);
+void mad_timer_string(
+    mad_timer_t,
+    s8 *,
+    s8 const *,
+    enum mad_units,
+    enum mad_units,
+    u32
+);
 ```
 
 ### mad_stream_init
@@ -233,13 +240,13 @@ s32 mad_decoder_message(struct mad_decoder *, void *, u32 *);
 ### MAD_VERSION_STRINGIZE
 
 ```c
-#define MAD_VERSION_STRINGIZE(str)
+#define MAD_VERSION_STRINGIZE(str) #str
 ```
 
 ### MAD_VERSION_STRING
 
 ```c
-#define MAD_VERSION_STRING(num)
+#define MAD_VERSION_STRING(num) MAD_VERSION_STRINGIZE(num)
 ```
 
 ### MAD_F
@@ -263,31 +270,31 @@ s32 mad_decoder_message(struct mad_decoder *, void *, u32 *);
 ### mad_f_intpart
 
 ```c
-#define mad_f_intpart(x)
+#define mad_f_intpart(x) ((x) >> MAD_F_FRACBITS)
 ```
 
 ### mad_f_fracpart
 
 ```c
-#define mad_f_fracpart(x)
+#define mad_f_fracpart(x) ((x) & ((1L << MAD_F_FRACBITS) - 1))
 ```
 
 ### mad_f_fromint
 
 ```c
-#define mad_f_fromint(x)
+#define mad_f_fromint(x) ((x) << MAD_F_FRACBITS)
 ```
 
 ### mad_f_add
 
 ```c
-#define mad_f_add(x, y)
+#define mad_f_add(x, y) ((x) + (y))
 ```
 
 ### mad_f_sub
 
 ```c
-#define mad_f_sub(x, y)
+#define mad_f_sub(x, y) ((x) - (y))
 ```
 
 ### MAD_F_MLX
@@ -311,67 +318,67 @@ s32 mad_decoder_message(struct mad_decoder *, void *, u32 *);
 ### MAD_F_ML0
 
 ```c
-#define MAD_F_ML0(hi, lo, x, y)
+#define MAD_F_ML0(hi, lo, x, y) ((lo)  = mad_f_mul((x), (y)))
 ```
 
 ### MAD_F_MLA
 
 ```c
-#define MAD_F_MLA(hi, lo, x, y)
+#define MAD_F_MLA(hi, lo, x, y) ((lo) += mad_f_mul((x), (y)))
 ```
 
 ### MAD_F_MLN
 
 ```c
-#define MAD_F_MLN(hi, lo)
+#define MAD_F_MLN(hi, lo) ((lo)  = -(lo))
 ```
 
 ### MAD_F_MLZ
 
 ```c
-#define MAD_F_MLZ(hi, lo)
+#define MAD_F_MLZ(hi, lo) ((void) (hi), (mad_fixed_t) (lo))
 ```
 
 ### mad_bit_finish
 
 ```c
-#define mad_bit_finish(bitptr)
+#define mad_bit_finish(bitptr) /* nothing */
 ```
 
 ### mad_bit_bitsleft
 
 ```c
-#define mad_bit_bitsleft(bitptr)
+#define mad_bit_bitsleft(bitptr) ((bitptr)->left)
 ```
 
 ### mad_timer_reset
 
 ```c
-#define mad_timer_reset(timer)
+#define mad_timer_reset(timer) ((void) (*(timer) = mad_timer_zero))
 ```
 
 ### mad_timer_sign
 
 ```c
-#define mad_timer_sign(timer)
+#define mad_timer_sign(timer) mad_timer_compare((timer), mad_timer_zero)
 ```
 
 ### MAD_RECOVERABLE
 
 ```c
-#define MAD_RECOVERABLE(error)
+#define MAD_RECOVERABLE(error) ((error) & 0xff00)
 ```
 
 ### mad_stream_options
 
 ```c
-#define mad_stream_options(stream, opts)
+#define mad_stream_options(stream, opts) ((void) ((stream)->options = (opts)))
 ```
 
 ### MAD_NCHANNELS
 
 ```c
-#define MAD_NCHANNELS(header)
+#define MAD_NCHANNELS(header) ((header)->mode ? 2 : 1)
 ```
 
 ### MAD_NSBSAMPLES
@@ -383,19 +390,19 @@ s32 mad_decoder_message(struct mad_decoder *, void *, u32 *);
 ### mad_header_finish
 
 ```c
-#define mad_header_finish(header)
+#define mad_header_finish(header) /* nothing */
 ```
 
 ### mad_synth_finish
 
 ```c
-#define mad_synth_finish(synth)
+#define mad_synth_finish(synth) /* nothing */
 ```
 
 ### mad_decoder_options
 
 ```c
-#define mad_decoder_options(decoder, opts)
+#define mad_decoder_options(decoder, opts) ((void) ((decoder)->options = (opts)))
 ```
 
 ## Structures
@@ -404,39 +411,39 @@ s32 mad_decoder_message(struct mad_decoder *, void *, u32 *);
 
 ```c
 struct mad_bitptr {
-    u8 const *byte;
-    u16 cache;
-    u16 left;
+  u8 const *byte;
+  u16 cache;
+  u16 left;
 };
 ```
 
 ### mad_timer_t
 
 ```c
-struct mad_timer_t {
-    signed long seconds;
-    u32 fraction;
-};
+typedef struct {
+  signed long seconds;
+  u32 fraction;
+} mad_timer_t;
 ```
 
 ### mad_stream
 
 ```c
 struct mad_stream {
-    u8 const *buffer;
-    u8 const *bufend;
-    u32 skiplen;
-    s32 sync;
-    u32 freerate;
-    u8 const *this_frame;
-    u8 const *next_frame;
-    struct mad_bitptr ptr;
-    struct mad_bitptr anc_ptr;
-    u32 anc_bitlen;
-    u8(*main_data)[MAD_BUFFER_MDLEN];
-    u32 md_len;
-    s32 options;
-    enum mad_error error;
+  u8 const *buffer;
+  u8 const *bufend;
+  u32 skiplen;
+  s32 sync;
+  u32 freerate;
+  u8 const *this_frame;
+  u8 const *next_frame;
+  struct mad_bitptr ptr;
+  struct mad_bitptr anc_ptr;
+  u32 anc_bitlen;
+  u8 (*main_data)[MAD_BUFFER_MDLEN];
+  u32 md_len;
+  s32 options;
+  enum mad_error error;
 };
 ```
 
@@ -444,17 +451,17 @@ struct mad_stream {
 
 ```c
 struct mad_header {
-    enum mad_layer layer;
-    enum mad_mode mode;
-    s32 mode_extension;
-    enum mad_emphasis emphasis;
-    u32 bitrate;
-    u32 samplerate;
-    u16 crc_check;
-    u16 crc_target;
-    s32 flags;
-    s32 private_bits;
-    mad_timer_t duration;
+  enum mad_layer layer;
+  enum mad_mode mode;
+  s32 mode_extension;
+  enum mad_emphasis emphasis;
+  u32 bitrate;
+  u32 samplerate;
+  u16 crc_check;
+  u16 crc_target;
+  s32 flags;
+  s32 private_bits;
+  mad_timer_t duration;
 };
 ```
 
@@ -462,10 +469,10 @@ struct mad_header {
 
 ```c
 struct mad_frame {
-    struct mad_header header;
-    s32 options;
-    mad_fixed_t sbsample[2][36][32];
-    mad_fixed_t(*overlap)[2][32][18];
+  struct mad_header header;
+  s32 options;
+  mad_fixed_t sbsample[2][36][32];
+  mad_fixed_t (*overlap)[2][32][18];
 };
 ```
 
@@ -473,10 +480,10 @@ struct mad_frame {
 
 ```c
 struct mad_pcm {
-    u32 samplerate;
-    u16 channels;
-    u16 length;
-    mad_fixed_t samples[2][1152];
+  u32 samplerate;
+  u16 channels;
+  u16 length;
+  mad_fixed_t samples[2][1152];
 };
 ```
 
@@ -484,9 +491,9 @@ struct mad_pcm {
 
 ```c
 struct mad_synth {
-    mad_fixed_t filter[2][2][2][16][8];
-    u32 phase;
-    struct mad_pcm pcm;
+  mad_fixed_t filter[2][2][2][16][8];
+  u32 phase;
+  struct mad_pcm pcm;
 };
 ```
 
@@ -494,23 +501,27 @@ struct mad_synth {
 
 ```c
 struct mad_decoder {
-    enum mad_decoder_mode mode;
-    s32 options;
+  enum mad_decoder_mode mode;
+  s32 options;
+  struct {
     long pid;
     s32 in;
     s32 out;
-    struct mad_decoder async;
+  } async;
+  struct {
     struct mad_stream stream;
     struct mad_frame frame;
     struct mad_synth synth;
-    struct mad_decoder *sync;
-    void *cb_data;
-    enum mad_flow(*input_func)(void *, struct mad_stream *);
-    enum mad_flow(*header_func)(void *, struct mad_header const *);
-    enum mad_flow(*filter_func)(void *, struct mad_stream const *, struct mad_frame *);
-    enum mad_flow(*output_func)(void *, struct mad_header const *, struct mad_pcm *);
-    enum mad_flow(*error_func)(void *, struct mad_stream *, struct mad_frame *);
-    enum mad_flow(*message_func)(void *, void *, u32 *);
+  } *sync;
+  void *cb_data;
+  enum mad_flow (*input_func)(void *, struct mad_stream *);
+  enum mad_flow (*header_func)(void *, struct mad_header const *);
+  enum mad_flow (*filter_func)(void *,
+                   struct mad_stream const *, struct mad_frame *);
+  enum mad_flow (*output_func)(void *,
+                   struct mad_header const *, struct mad_pcm *);
+  enum mad_flow (*error_func)(void *, struct mad_stream *, struct mad_frame *);
+  enum mad_flow (*message_func)(void *, void *, u32 *);
 };
 ```
 
@@ -603,6 +614,15 @@ enum mad_error {
 };
 ```
 
+### MAD_OPTION_IGNORECRC and others
+
+```c
+enum {
+    MAD_OPTION_IGNORECRC = 0x0001,
+    MAD_OPTION_HALFSAMPLERATE = 0x0002,
+};
+```
+
 ### mad_layer
 
 ```c
@@ -632,6 +652,60 @@ enum mad_emphasis {
     MAD_EMPHASIS_50_15_US = 1,
     MAD_EMPHASIS_CCITT_J_17 = 3,
     MAD_EMPHASIS_RESERVED = 2,
+};
+```
+
+### MAD_FLAG_NPRIVATE_III and others
+
+```c
+enum {
+    MAD_FLAG_NPRIVATE_III = 0x0007,
+    MAD_FLAG_INCOMPLETE = 0x0008,
+    MAD_FLAG_PROTECTION = 0x0010,
+    MAD_FLAG_COPYRIGHT = 0x0020,
+    MAD_FLAG_ORIGINAL = 0x0040,
+    MAD_FLAG_PADDING = 0x0080,
+    MAD_FLAG_I_STEREO = 0x0100,
+    MAD_FLAG_MS_STEREO = 0x0200,
+    MAD_FLAG_FREEFORMAT = 0x0400,
+    MAD_FLAG_LSF_EXT = 0x1000,
+    MAD_FLAG_MC_EXT = 0x2000,
+    MAD_FLAG_MPEG_2_5_EXT = 0x4000,
+};
+```
+
+### MAD_PRIVATE_HEADER and others
+
+```c
+enum {
+    MAD_PRIVATE_HEADER = 0x0100,
+    MAD_PRIVATE_III = 0x001f,
+};
+```
+
+### MAD_PCM_CHANNEL_SINGLE and others
+
+```c
+enum {
+    MAD_PCM_CHANNEL_SINGLE = 0,
+};
+```
+
+### MAD_PCM_CHANNEL_DUAL_1 and others
+
+```c
+enum {
+    MAD_PCM_CHANNEL_DUAL_1 = 0,
+    MAD_PCM_CHANNEL_DUAL_2 = 1,
+};
+```
+
+### MAD_PCM_CHANNEL_STEREO_LEFT and others
+
+```c
+enum {
+    MAD_PCM_CHANNEL_STEREO_LEFT = 0,
+    MAD_PCM_CHANNEL_STEREO_RIGHT = 1,
 };
 ```
 

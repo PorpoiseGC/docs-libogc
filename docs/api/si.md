@@ -81,7 +81,15 @@ void SI_RefreshSamplingRate(void);
 ### SI_Transfer
 
 ```c
-u32 SI_Transfer(s32 chan, void *out, u32 out_len, void *in, u32 in_len, SICallback cb, u32 us_delay);
+u32 SI_Transfer(
+    s32 chan,
+    void *out,
+    u32 out_len,
+    void *in,
+    u32 in_len,
+    SICallback cb,
+    u32 us_delay
+);
 ```
 
 ### SI_DecodeType
@@ -143,7 +151,7 @@ u32 SI_EnablePollingInterrupt(s32 enable);
 ### SI_CHAN_BIT
 
 ```c
-#define SI_CHAN_BIT(chn)
+#define SI_CHAN_BIT(chn) (SI_CHAN0_BIT>>(chn))
 ```
 
 ## Types

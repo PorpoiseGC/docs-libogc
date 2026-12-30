@@ -9,7 +9,7 @@
 ### PPCContext
 
 ```c
-struct PPCContext {
+typedef struct PPCContext {
     u32 pc;
     u32 msr;
     u32 cr;
@@ -21,7 +21,7 @@ struct PPCContext {
     u64 fpr[32];
     u32 gqr[8];
     u64 ps[32];
-};
+} PPCContext;
 ```
 
 ## Types

@@ -177,13 +177,27 @@ s32 WPAD_Rumble(s32 chan, int status);
 ### WPAD_SetIdleThresholds
 
 ```c
-s32 WPAD_SetIdleThresholds(s32 chan, s32 btns, s32 ir, s32 accel, s32 js, s32 wb, s32 mp);
+s32 WPAD_SetIdleThresholds(
+    s32 chan,
+    s32 btns,
+    s32 ir,
+    s32 accel,
+    s32 js,
+    s32 wb,
+    s32 mp
+);
 ```
 
 ### WPAD_EncodeData
 
 ```c
-void WPAD_EncodeData(WPADEncStatus *info, u32 flag, const s16 *pcmSamples, s32 numSamples, u8 *encData);
+void WPAD_EncodeData(
+    WPADEncStatus *info,
+    u32 flag,
+    const s16 *pcmSamples,
+    s32 numSamples,
+    u8 *encData
+);
 ```
 
 ### WPAD_Data
@@ -288,6 +302,54 @@ typedef struct _wpad_encstatus {
 ```
 
 ## Types
+
+### WPAD_CHAN_ALL and others
+
+```c
+enum {
+    WPAD_CHAN_ALL = -1,
+    WPAD_CHAN_0,
+    WPAD_CHAN_1,
+    WPAD_CHAN_2,
+    WPAD_CHAN_3,
+    WPAD_BALANCE_BOARD,
+    WPAD_CHAN_UNKNOWN,
+    WPAD_MAX_DEVICES,
+};
+```
+
+### WPAD_EXP_NONE and others
+
+```c
+enum {
+    WPAD_EXP_NONE = 0,
+    WPAD_EXP_NUNCHUK,
+    WPAD_EXP_CLASSIC,
+    WPAD_EXP_GUITARHERO3,
+    WPAD_EXP_WIIBOARD,
+    WPAD_EXP_UNKNOWN = 255,
+};
+```
+
+### WPAD_FMT_BTNS and others
+
+```c
+enum {
+    WPAD_FMT_BTNS = 0,
+    WPAD_FMT_BTNS_ACC,
+    WPAD_FMT_BTNS_ACC_IR,
+};
+```
+
+### WPAD_STATE_DISABLED and others
+
+```c
+enum {
+    WPAD_STATE_DISABLED,
+    WPAD_STATE_ENABLING,
+    WPAD_STATE_ENABLED,
+};
+```
 
 ### WPADDataCallback
 

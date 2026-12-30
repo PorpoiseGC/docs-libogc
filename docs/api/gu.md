@@ -100,7 +100,15 @@ For normal parallel projections, the axis of projection is the -z axis, so *t* =
 ### guLightPerspective
 
 ```c
-void guLightPerspective(Mtx mt, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void guLightPerspective(
+    Mtx mt,
+    f32 fovY,
+    f32 aspect,
+    f32 scaleS,
+    f32 scaleT,
+    f32 transS,
+    f32 transT
+);
 ```
 
 Sets a 3x4 perspective projection matrix from field of view and aspect ratio parameters, two scale values, and two translation values.
@@ -126,7 +134,17 @@ Standard projection yields values ranging from -1.0 to 1.0 in both dimensions of
 ### guLightOrtho
 
 ```c
-void guLightOrtho(Mtx mt, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void guLightOrtho(
+    Mtx mt,
+    f32 t,
+    f32 b,
+    f32 l,
+    f32 r,
+    f32 scaleS,
+    f32 scaleT,
+    f32 transS,
+    f32 transT
+);
 ```
 
 Sets a 3x4 matrix for orthographic projection.
@@ -152,7 +170,18 @@ Standard projection yields values ranging from -1.0 to 1.0 in both dimensions of
 ### guLightFrustum
 
 ```c
-void guLightFrustum(Mtx mt, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void guLightFrustum(
+    Mtx mt,
+    f32 t,
+    f32 b,
+    f32 l,
+    f32 r,
+    f32 n,
+    f32 scaleS,
+    f32 scaleT,
+    f32 transS,
+    f32 transT
+);
 ```
 
 Sets a 3x4 perspective projection matrix from viewing volume dimensions, two scale values, and two translation values.
@@ -179,7 +208,12 @@ Standard projection yields values ranging from -1.0 to 1.0 in both dimensions of
 ### guLookAt
 
 ```c
-void guLookAt(Mtx mt, const guVector *camPos, const guVector *camUp, const guVector *target);
+void guLookAt(
+    Mtx mt,
+    const guVector *camPos,
+    const guVector *camUp,
+    const guVector *target
+);
 ```
 
 ### guVecHalfAngle
@@ -287,19 +321,31 @@ f32 ps_guVecDotProduct(const guVector *a, const guVector *b);
 ### c_guQuatAdd
 
 ```c
-void c_guQuatAdd(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void c_guQuatAdd(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### c_guQuatSub
 
 ```c
-void c_guQuatSub(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void c_guQuatSub(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### c_guQuatMultiply
 
 ```c
-void c_guQuatMultiply(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void c_guQuatMultiply(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### c_guQuatNormalize
@@ -323,19 +369,31 @@ void c_guQuatMtx(guQuaternion *a, const Mtx m);
 ### ps_guQuatAdd
 
 ```c
-void ps_guQuatAdd(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void ps_guQuatAdd(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### ps_guQuatSub
 
 ```c
-void ps_guQuatSub(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void ps_guQuatSub(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### ps_guQuatMultiply
 
 ```c
-void ps_guQuatMultiply(const guQuaternion *a, const guQuaternion *b, guQuaternion *ab);
+void ps_guQuatMultiply(
+    const guQuaternion *a,
+    const guQuaternion *b,
+    guQuaternion *ab
+);
 ```
 
 ### ps_guQuatNormalize
@@ -583,49 +641,49 @@ u32 guMtx44Inverse(const Mtx44 src, Mtx44 inv);
 ### MAX
 
 ```c
-#define MAX(a, b)
+#define MAX(a, b) (((a)>(b))?(a):(b))
 ```
 
 ### MIN
 
 ```c
-#define MIN(a, b)
+#define MIN(a, b) (((a)<(b))?(a):(b))
 ```
 
 ### FTOFIX32
 
 ```c
-#define FTOFIX32(x)
+#define FTOFIX32(x) (s32)((x) * (f32)0x00010000)
 ```
 
 ### FIX32TOF
 
 ```c
-#define FIX32TOF(x)
+#define FIX32TOF(x) ((f32)(x) * (1.0f / (f32)0x00010000))
 ```
 
 ### FTOFRAC8
 
 ```c
-#define FTOFRAC8(x)
+#define FTOFRAC8(x) ((s32) MIN(((x) * (128.0f)), 127.0f) & 0xff)
 ```
 
 ### DegToRad
 
 ```c
-#define DegToRad(a)
+#define DegToRad(a) ( (a) *  0.01745329252f )
 ```
 
 ### RadToDeg
 
 ```c
-#define RadToDeg(a)
+#define RadToDeg(a) ( (a) * 57.29577951f )
 ```
 
 ### guMtxRowCol
 
 ```c
-#define guMtxRowCol(mt, row, col)
+#define guMtxRowCol(mt, row, col) (mt[row][col])
 ```
 
 Provides storage-safe access to elements of [`Mtx`](#mtx) and [`Mtx44`](#mtx44).
@@ -644,13 +702,13 @@ This macro provides storage-safe access to elements of [`Mtx`](#mtx) and [`Mtx44
 ### guMtxRotDeg
 
 ```c
-#define guMtxRotDeg(mt, axis, deg)
+#define guMtxRotDeg(mt, axis, deg) guMtxRotRad(mt,axis,DegToRad(deg))
 ```
 
 ### guMtxRotAxisDeg
 
 ```c
-#define guMtxRotAxisDeg(mt, axis, deg)
+#define guMtxRotAxisDeg(mt, axis, deg) guMtxRotAxisRad(mt,axis,DegToRad(deg))
 ```
 
 ## Structures
@@ -658,9 +716,9 @@ This macro provides storage-safe access to elements of [`Mtx`](#mtx) and [`Mtx44
 ### guVector
 
 ```c
-struct guVector {
-
-};
+typedef struct _vecf {
+    f32 x,y,z;
+} guVector;
 ```
 
 3-element vector with x, y and z components.
@@ -674,22 +732,12 @@ guVecMultiply( m, &vOld, &vNew );
 > [!NOTE]
 > This is a generic structure which can be used in any situation or function that accepts an array or struct with three [`f32`](gctypes.md#f32) values.
 
-### guVector
-
-```c
-typedef struct _vecf {
-    f32 x;
-    f32 y;
-    f32 z;
-} guVector;
-```
-
 ### guQuaternion
 
 ```c
-struct guQuaternion {
-
-};
+typedef struct _qrtn {
+    f32 x,y,z,w;
+} guQuaternion;
 ```
 
 Quaternion type consisting of an (x,y,z) vector component and a (w) scalar component.
@@ -698,17 +746,6 @@ This struct is used by gu library function such as guQuatMtx(), which generates 
 
 > [!NOTE]
 > This is a generic structure which can be used in any situation or function that accepts an array or struct with four [`f32`](gctypes.md#f32) values.
-
-### guQuaternion
-
-```c
-typedef struct _qrtn {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} guQuaternion;
-```
 
 ## Types
 

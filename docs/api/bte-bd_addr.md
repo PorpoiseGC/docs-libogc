@@ -42,7 +42,7 @@
 
 ```c
 struct bd_addr {
-    u8 addr[BD_ADDR_LEN];
+  u8 addr[BD_ADDR_LEN];
 };
 ```
 

@@ -11,7 +11,11 @@ Interrupt subsystem.
 ### IRQ_Request
 
 ```c
-MK_INLINE raw_irq_handler_t IRQ_Request(u32 nIrq, raw_irq_handler_t pHndl, void *pCtx);
+MK_INLINE raw_irq_handler_t IRQ_Request(
+    u32 nIrq,
+    raw_irq_handler_t pHndl,
+    void *pCtx
+);
 ```
 
 Register an interrupt handler.

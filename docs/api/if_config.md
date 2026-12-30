@@ -9,11 +9,23 @@
 ### if_config
 
 ```c
-s32 if_config(char *local_ip, char *netmask, char *gateway, bool use_dhcp, int max_retries);
+s32 if_config(
+    char *local_ip,
+    char *netmask,
+    char *gateway,
+    bool use_dhcp,
+    int max_retries
+);
 ```
 
 ### if_configex
 
 ```c
-s32 if_configex(struct in_addr *local_ip, struct in_addr *netmask, struct in_addr *gateway, bool use_dhcp, int max_retries);
+s32 if_configex(
+    struct in_addr *local_ip,
+    struct in_addr *netmask,
+    struct in_addr *gateway,
+    bool use_dhcp,
+    int max_retries
+);
 ```

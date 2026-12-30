@@ -101,43 +101,43 @@ void write8(u32 addr, u8 x);
 ### __stringify
 
 ```c
-#define __stringify(rn)
+#define __stringify(rn) #rn
 ```
 
 ### ATTRIBUTE_ALIGN
 
 ```c
-#define ATTRIBUTE_ALIGN(v)
+#define ATTRIBUTE_ALIGN(v) __attribute__((aligned(v)))
 ```
 
 ### STACK_ALIGN
 
 ```c
-#define STACK_ALIGN(type, name, cnt, alignment)
+#define STACK_ALIGN(type, name, cnt, alignment) alignas(alignment) type name[cnt]
 ```
 
 ### _sync
 
 ```c
-#define _sync()
+#define _sync() PPCSyncInner()
 ```
 
 ### _nop
 
 ```c
-#define _nop()
+#define _nop() PPCNop()
 ```
 
 ### ppcsync
 
 ```c
-#define ppcsync()
+#define ppcsync() PPCSync()
 ```
 
 ### mfpvr
 
 ```c
-#define mfpvr()
+#define mfpvr() PPCMfspr(PVR)
 ```
 
 ### mfdcr
@@ -149,151 +149,151 @@ void write8(u32 addr, u8 x);
 ### mtdcr
 
 ```c
-#define mtdcr(rn, val)
+#define mtdcr(rn, val) __asm__ __volatile__ ("mtdcr " __stringify(rn) ",%0" : : "r" (val))
 ```
 
 ### mfdec
 
 ```c
-#define mfdec()
+#define mfdec() PPCMfspr(DECR)
 ```
 
 ### mtdec
 
 ```c
-#define mtdec(_val)
+#define mtdec(_val) PPCMtspr(DECR, (_val))
 ```
 
 ### mfwpar
 
 ```c
-#define mfwpar()
+#define mfwpar() mfspr(WPAR)
 ```
 
 ### mtwpar
 
 ```c
-#define mtwpar(_val)
+#define mtwpar(_val) mtspr(WPAR,_val)
 ```
 
 ### mfmmcr0
 
 ```c
-#define mfmmcr0()
+#define mfmmcr0() mfspr(MMCR0)
 ```
 
 ### mtmmcr0
 
 ```c
-#define mtmmcr0(_val)
+#define mtmmcr0(_val) mtspr(MMCR0,_val)
 ```
 
 ### mfmmcr1
 
 ```c
-#define mfmmcr1()
+#define mfmmcr1() mfspr(MMCR1)
 ```
 
 ### mtmmcr1
 
 ```c
-#define mtmmcr1(_val)
+#define mtmmcr1(_val) mtspr(MMCR1,_val)
 ```
 
 ### mfpmc1
 
 ```c
-#define mfpmc1()
+#define mfpmc1() mfspr(PMC1)
 ```
 
 ### mtpmc1
 
 ```c
-#define mtpmc1(_val)
+#define mtpmc1(_val) mtspr(PMC1,_val)
 ```
 
 ### mfpmc2
 
 ```c
-#define mfpmc2()
+#define mfpmc2() mfspr(PMC2)
 ```
 
 ### mtpmc2
 
 ```c
-#define mtpmc2(_val)
+#define mtpmc2(_val) mtspr(PMC2,_val)
 ```
 
 ### mfpmc3
 
 ```c
-#define mfpmc3()
+#define mfpmc3() mfspr(PMC3)
 ```
 
 ### mtpmc3
 
 ```c
-#define mtpmc3(_val)
+#define mtpmc3(_val) mtspr(PMC3,_val)
 ```
 
 ### mfpmc4
 
 ```c
-#define mfpmc4()
+#define mfpmc4() mfspr(PMC4)
 ```
 
 ### mtpmc4
 
 ```c
-#define mtpmc4(_val)
+#define mtpmc4(_val) mtspr(PMC4,_val)
 ```
 
 ### mfhid0
 
 ```c
-#define mfhid0()
+#define mfhid0() mfspr(HID0)
 ```
 
 ### mthid0
 
 ```c
-#define mthid0(_val)
+#define mthid0(_val) mtspr(HID0,_val)
 ```
 
 ### mfhid1
 
 ```c
-#define mfhid1()
+#define mfhid1() mfspr(HID1)
 ```
 
 ### mthid1
 
 ```c
-#define mthid1(_val)
+#define mthid1(_val) mtspr(HID1,_val)
 ```
 
 ### mfhid2
 
 ```c
-#define mfhid2()
+#define mfhid2() mfspr(HID2)
 ```
 
 ### mthid2
 
 ```c
-#define mthid2(_val)
+#define mthid2(_val) mtspr(HID2,_val)
 ```
 
 ### mfhid4
 
 ```c
-#define mfhid4()
+#define mfhid4() mfspr(HID4)
 ```
 
 ### mthid4
 
 ```c
-#define mthid4(_val)
+#define mthid4(_val) mtspr(HID4,_val)
 ```
 
 ### _CPU_ISR_Disable
@@ -305,7 +305,7 @@ void write8(u32 addr, u8 x);
 ### _CPU_ISR_Restore
 
 ```c
-#define _CPU_ISR_Restore(_isr_cookie)
+#define _CPU_ISR_Restore(_isr_cookie) PPCIrqUnlockByMsr(_isr_cookie)
 ```
 
 ### _CPU_ISR_Flash

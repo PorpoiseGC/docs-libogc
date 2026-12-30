@@ -9,17 +9,17 @@
 ### _SHIFTL
 
 ```c
-#define _SHIFTL(v, s, w)
+#define _SHIFTL(v, s, w) ((u32) (((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 ```
 
 ### _SHIFTR
 
 ```c
-#define _SHIFTR(v, s, w)
+#define _SHIFTR(v, s, w) ((u32)(((u32)(v) >> (s)) & ((0x01 << (w)) - 1)))
 ```
 
 ### _ROTL
 
 ```c
-#define _ROTL(v, s)
+#define _ROTL(v, s) (((u32)v<<s)|((u32)v>>(0x20-s)))
 ```

@@ -189,7 +189,7 @@ Get the size of the internal ARAM memory.
 ### AR_StartDMARead
 
 ```c
-#define AR_StartDMARead(maddr, araddr, tlen)
+#define AR_StartDMARead(maddr, araddr, tlen) AR_StartDMA(AR_ARAMTOMRAM,maddr,araddr,tlen);
 ```
 
 Wraps the DMA read operation done by [`AR_StartDMA()`](#ar_startdma)
@@ -197,7 +197,7 @@ Wraps the DMA read operation done by [`AR_StartDMA()`](#ar_startdma)
 ### AR_StartDMAWrite
 
 ```c
-#define AR_StartDMAWrite(maddr, araddr, tlen)
+#define AR_StartDMAWrite(maddr, araddr, tlen) AR_StartDMA(AR_MRAMTOARAM,maddr,araddr,tlen);
 ```
 
 Wraps the DMA write operation done by [`AR_StartDMA()`](#ar_startdma)

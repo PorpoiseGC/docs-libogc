@@ -9,13 +9,13 @@
 ### MM_CACHED
 
 ```c
-#define MM_CACHED(_n)
+#define MM_CACHED(_n) ((_n)|MM_V_CACHED)
 ```
 
 ### MM_UNCACHED
 
 ```c
-#define MM_UNCACHED(_n)
+#define MM_UNCACHED(_n) ((_n)|MM_V_UNCACHED)
 ```
 
 ## Constants

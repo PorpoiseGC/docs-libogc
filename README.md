@@ -2,8 +2,7 @@
 
 [libogc](https://github.com/devkitPro/libogc) is devkitPro's C library for GameCube and Wii homebrew: graphics, video, controllers, sound, storage, network and threads.
 
-<!-- version -->
-<!-- /version -->
+These docs describe **[libogc v3.2.1](https://github.com/devkitPro/libogc/tree/959871c08ed80d1a63b258bc207218623ea1b0e5)**, of 2026-10-15.
 
 These are not the official docs. The libogc project does not maintain them.
 

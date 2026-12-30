@@ -9,7 +9,7 @@
 ### EnvDiscId
 
 ```c
-struct EnvDiscId {
+typedef struct EnvDiscId {
     char gamecode[4];
     char makercode[2];
     u8 disc_num;
@@ -19,13 +19,13 @@ struct EnvDiscId {
     u8 reserved_0x0A[12];
     u32 wii_magic;
     u32 cube_magic;
-};
+} EnvDiscId;
 ```
 
 ### EnvDiscBB2
 
 ```c
-struct EnvDiscBB2 {
+typedef struct EnvDiscBB2 {
     u32 dol_offset;
     u32 fst_offset;
     u32 fst_size;
@@ -34,45 +34,47 @@ struct EnvDiscBB2 {
     u32 user_offset;
     u32 user_size;
     u32 reserved;
-};
+} EnvDiscBB2;
 ```
 
 ### EnvFstEntry
 
 ```c
-struct EnvFstEntry {
-    u32 flags;
-    u32 name_offset;
-    u32 file_offset;
-    u32 dir_parent_offset;
-    union EnvFstEntry ;
-    u32 file_length;
-    u32 root_num_entries;
-    u32 dir_next_offset;
-    union EnvFstEntry ;
-};
+typedef struct EnvFstEntry {
+    u32 flags : 8;
+    u32 name_offset : 24;
+    union {
+        u32 file_offset;
+        u32 dir_parent_offset;
+    };
+    union {
+        u32 file_length;
+        u32 root_num_entries;
+        u32 dir_next_offset;
+    };
+} EnvFstEntry;
 ```
 
 ### EnvBootInfo
 
 ```c
-struct EnvBootInfo {
+typedef struct EnvBootInfo {
     EnvDiscId disc_id;
     u32 magic;
     u32 version;
     u32 phys_mem_size;
     u32 console_type;
-    void *arena_lo;
-    void *arena_hi;
-    EnvFstEntry *fst;
+    void* arena_lo;
+    void* arena_hi;
+    EnvFstEntry* fst;
     u32 fst_max_size;
-};
+} EnvBootInfo;
 ```
 
 ### EnvBootInfo2
 
 ```c
-struct EnvBootInfo2 {
+typedef struct EnvBootInfo2 {
     u32 dbg_mon_size;
     u32 sim_mem_size;
     u32 arg_offset;
@@ -81,13 +83,13 @@ struct EnvBootInfo2 {
     u32 track_size;
     u32 country_code;
     u32 unk_0x1C;
-};
+} EnvBootInfo2;
 ```
 
 ### EnvLowMem
 
 ```c
-struct EnvLowMem {
+typedef struct EnvLowMem {
     EnvBootInfo boot_info;
     u8 reserved_0x40[0x80];
     u8 reserved_0xC0[0x0c];
@@ -95,27 +97,27 @@ struct EnvLowMem {
     u32 aram_size;
     u8 reserved_0xD4[0x14];
     u32 dbg_mon_size;
-    void *dbg_mon;
+    void* dbg_mon;
     u32 sim_mem_size;
-    EnvBootInfo2 *bi2;
+    EnvBootInfo2* bi2;
     u32 bus_clock;
     u32 core_clock;
-};
+} EnvLowMem;
 ```
 
 ### EnvBootstubHeader
 
 ```c
-struct EnvBootstubHeader {
+typedef struct EnvBootstubHeader {
     u32 first_inst;
     u32 magic[3];
-};
+} EnvBootstubHeader;
 ```
 
 ### EnvLowMem2
 
 ```c
-struct EnvLowMem2 {
+typedef struct EnvLowMem2 {
     u8 reserved_0x00[0xc0];
     u32 exi_probe_start_time[2];
     u8 reserved_0xC8[12];
@@ -126,30 +128,30 @@ struct EnvLowMem2 {
     u8 unk_0xE6[6];
     u32 unk_0xEC;
     u8 unk_0xF0[0x10];
-};
+} EnvLowMem2;
 ```
 
 ### EnvRvlMemInfo
 
 ```c
-struct EnvRvlMemInfo {
+typedef struct EnvRvlMemInfo {
     u32 phys_size;
     u32 sim_size;
     u32 unk_0x08;
-    void *arena_lo;
-    void *arena_hi;
+    void* arena_lo;
+    void* arena_hi;
     u32 unk_0x14;
-};
+} EnvRvlMemInfo;
 ```
 
 ### EnvRvlLowMem
 
 ```c
-struct EnvRvlLowMem {
+typedef struct EnvRvlLowMem {
     EnvRvlMemInfo mem1;
     EnvRvlMemInfo mem2;
-    void *ios_ipc_lo;
-    void *ios_ipc_hi;
+    void* ios_ipc_lo;
+    void* ios_ipc_hi;
     u32 hollywood_ver;
     u32 unk_0x3C;
     u32 ios_version;
@@ -159,13 +161,13 @@ struct EnvRvlLowMem {
     u32 unk_0x50[2];
     u32 gddr_vendor_code;
     u8 unk_0x5C[0xa4];
-};
+} EnvRvlLowMem;
 ```
 
 ### EnvDolHeader
 
 ```c
-struct EnvDolHeader {
+typedef struct EnvDolHeader {
     u32 text_offsets[ENV_DOL_NUM_TEXT_SECTIONS];
     u32 data_offsets[ENV_DOL_NUM_DATA_SECTIONS];
     u32 text_addrs[ENV_DOL_NUM_TEXT_SECTIONS];
@@ -176,7 +178,7 @@ struct EnvDolHeader {
     u32 bss_size;
     u32 entrypoint;
     u32 unk_0xE4[7];
-};
+} EnvDolHeader;
 ```
 
 ## Types

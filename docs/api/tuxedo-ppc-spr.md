@@ -9,13 +9,13 @@
 ### HID4_L2FM
 
 ```c
-#define HID4_L2FM(_n)
+#define HID4_L2FM(_n) ((_n)<<(31-2))
 ```
 
 ### HID4_BPD
 
 ```c
-#define HID4_BPD(_n)
+#define HID4_BPD(_n) ((_n)<<(31-4))
 ```
 
 ## Constants

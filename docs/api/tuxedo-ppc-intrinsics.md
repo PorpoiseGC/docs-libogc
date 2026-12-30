@@ -179,7 +179,7 @@ void __PPCDebugPrintImpl(int, const char *fmt, ...);
 ### PPCDebugPrint
 
 ```c
-#define PPCDebugPrint(...)
+#define PPCDebugPrint(...) __PPCDebugPrintImpl(0, __VA_ARGS__)
 ```
 
 ## Types

@@ -9,7 +9,7 @@
 ### KS_KEYCODE
 
 ```c
-#define KS_KEYCODE(v)
+#define KS_KEYCODE(v) ((v) | 0xe000)
 ```
 
 ### KS_GROUP
@@ -27,13 +27,13 @@
 ### KB_ENCODING
 
 ```c
-#define KB_ENCODING(e)
+#define KB_ENCODING(e) ((e) & 0x0000ff00)
 ```
 
 ### KB_VARIANT
 
 ```c
-#define KB_VARIANT(e)
+#define KB_VARIANT(e) ((e) & 0xffff00ff)
 ```
 
 ## Constants

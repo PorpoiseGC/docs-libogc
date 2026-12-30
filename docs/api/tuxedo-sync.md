@@ -95,26 +95,26 @@ MK_INLINE bool KCondVarWaitMs(KCondVar *cv, KMutex *m, u64 timeout_ms);
 ### KMutex
 
 ```c
-struct KMutex {
-    KThread *owner;
-};
+typedef struct KMutex {
+    KThread* owner;
+} KMutex;
 ```
 
 ### KRMutex
 
 ```c
-struct KRMutex {
+typedef struct KRMutex {
     KMutex mutex;
     u32 counter;
-};
+} KRMutex;
 ```
 
 ### KCondVar
 
 ```c
-struct KCondVar {
+typedef struct KCondVar {
     u8 dummy;
-};
+} KCondVar;
 ```
 
 ## Types

@@ -39,7 +39,10 @@ f32 AESND_GetDSPProcessUsage(void);
 ### AESND_RegisterAudioCallbackWithArg
 
 ```c
-AESNDAudioCallbackArg AESND_RegisterAudioCallbackWithArg(AESNDAudioCallbackArg cb, void *cbArg);
+AESNDAudioCallbackArg AESND_RegisterAudioCallbackWithArg(
+    AESNDAudioCallbackArg cb,
+    void *cbArg
+);
 ```
 
 ### AESND_RegisterAudioCallback
@@ -123,19 +126,34 @@ void AESND_SetVoiceBuffer(AESNDPB *pb, const void *buffer, u32 len);
 ### AESND_PlayVoice
 
 ```c
-void AESND_PlayVoice(AESNDPB *pb, u32 format, const void *buffer, u32 len, f32 freq, u32 delay, bool looped);
+void AESND_PlayVoice(
+    AESNDPB *pb,
+    u32 format,
+    const void *buffer,
+    u32 len,
+    f32 freq,
+    u32 delay,
+    bool looped
+);
 ```
 
 ### AESND_RegisterVoiceCallbackWithArg
 
 ```c
-AESNDVoiceCallbackArg AESND_RegisterVoiceCallbackWithArg(AESNDPB *pb, AESNDVoiceCallbackArg cb, void *cbArg);
+AESNDVoiceCallbackArg AESND_RegisterVoiceCallbackWithArg(
+    AESNDPB *pb,
+    AESNDVoiceCallbackArg cb,
+    void *cbArg
+);
 ```
 
 ### AESND_RegisterVoiceCallback
 
 ```c
-AESNDVoiceCallback AESND_RegisterVoiceCallback(AESNDPB *pb, AESNDVoiceCallback cb);
+AESNDVoiceCallback AESND_RegisterVoiceCallback(
+    AESNDPB *pb,
+    AESNDVoiceCallback cb
+);
 ```
 
 ## Types

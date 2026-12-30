@@ -9,7 +9,13 @@
 ### KThreadPrepare
 
 ```c
-void KThreadPrepare(KThread *t, KThreadFn entrypoint, void *arg, void *stack_top, u16 prio);
+void KThreadPrepare(
+    KThread *t,
+    KThreadFn entrypoint,
+    void *arg,
+    void *stack_top,
+    u16 prio
+);
 ```
 
 ### KThreadResume
@@ -119,10 +125,10 @@ void KThrQueueCancel(KThrQueue *q, KThread *t);
 ### KThrQueue
 
 ```c
-struct KThrQueue {
-    KThread *next;
-    KThread *prev;
-};
+typedef struct KThrQueue {
+    KThread* next;
+    KThread* prev;
+} KThrQueue;
 ```
 
 ### KThread
@@ -130,20 +136,23 @@ struct KThrQueue {
 ```c
 struct KThread {
     PPCContext ctx;
-    KThread *next;
-    void *user;
+    KThread* next;
+    void* user;
     u16 state;
     u16 suspend;
     u16 prio;
     u16 baseprio;
     KThrQueue waiters;
-    KThrQueue link;
-    KThrQueue *queue;
-    uptr token;
-    struct KThread wait;
-    sptr rc;
-    struct KThread finish;
-    union KThread ;
+    union {
+        struct {
+            KThrQueue link;
+            KThrQueue* queue;
+            uptr token;
+        } wait;
+        struct {
+            sptr rc;
+        } finish;
+    };
     struct _reent r;
 };
 ```

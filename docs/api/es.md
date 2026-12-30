@@ -109,7 +109,11 @@ s32 ES_GetTitles(u64 *titles, u32 cnt);
 **Wii only**
 
 ```c
-s32 ES_GetNumStoredTMDContents(const signed_blob *stmd, u32 tmd_size, u32 *cnt);
+s32 ES_GetNumStoredTMDContents(
+    const signed_blob *stmd,
+    u32 tmd_size,
+    u32 *cnt
+);
 ```
 
 ### ES_GetStoredTMDContents
@@ -117,7 +121,12 @@ s32 ES_GetNumStoredTMDContents(const signed_blob *stmd, u32 tmd_size, u32 *cnt);
 **Wii only**
 
 ```c
-s32 ES_GetStoredTMDContents(const signed_blob *stmd, u32 tmd_size, u32 *contents, u32 cnt);
+s32 ES_GetStoredTMDContents(
+    const signed_blob *stmd,
+    u32 tmd_size,
+    u32 *contents,
+    u32 cnt
+);
 ```
 
 ### ES_GetStoredTMDSize
@@ -189,7 +198,11 @@ s32 ES_GetConsumption(u64 ticketID, tiklimit *limits, u32 n_limits);
 **Wii only**
 
 ```c
-s32 ES_DiGetTMDViewSize(const signed_blob *s_tmd, u32 tmd_size, u32 *view_size);
+s32 ES_DiGetTMDViewSize(
+    const signed_blob *s_tmd,
+    u32 tmd_size,
+    u32 *view_size
+);
 ```
 
 ### ES_DiGetTMDView
@@ -197,7 +210,12 @@ s32 ES_DiGetTMDViewSize(const signed_blob *s_tmd, u32 tmd_size, u32 *view_size);
 **Wii only**
 
 ```c
-s32 ES_DiGetTMDView(const signed_blob *s_tmd, u32 tmd_size, tmd_view *view, u32 view_size);
+s32 ES_DiGetTMDView(
+    const signed_blob *s_tmd,
+    u32 tmd_size,
+    tmd_view *view,
+    u32 view_size
+);
 ```
 
 ### ES_DiGetTicketView
@@ -245,7 +263,15 @@ s32 ES_LaunchTitleBackground(u64 titleID, const tikview *view);
 **Wii only**
 
 ```c
-s32 ES_Identify(const signed_blob *certificates, u32 certificates_size, const signed_blob *tmd, u32 tmd_size, const signed_blob *ticket, u32 ticket_size, u32 *keyid);
+s32 ES_Identify(
+    const signed_blob *certificates,
+    u32 certificates_size,
+    const signed_blob *tmd,
+    u32 tmd_size,
+    const signed_blob *ticket,
+    u32 ticket_size,
+    u32 *keyid
+);
 ```
 
 ### ES_DiVerifyWithTicketView
@@ -253,7 +279,14 @@ s32 ES_Identify(const signed_blob *certificates, u32 certificates_size, const si
 **Wii only**
 
 ```c
-s32 ES_DiVerifyWithTicketView(const signed_blob *certificates, u32 certificates_size, const signed_blob *s_tmd, u32 tmd_size, const tikview *ticket_view, u32 *keynum);
+s32 ES_DiVerifyWithTicketView(
+    const signed_blob *certificates,
+    u32 certificates_size,
+    const signed_blob *s_tmd,
+    u32 tmd_size,
+    const tikview *ticket_view,
+    u32 *keynum
+);
 ```
 
 ### ES_AddTicket
@@ -261,7 +294,14 @@ s32 ES_DiVerifyWithTicketView(const signed_blob *certificates, u32 certificates_
 **Wii only**
 
 ```c
-s32 ES_AddTicket(const signed_blob *tik, u32 tik_size, const signed_blob *certificates, u32 certificates_size, const signed_blob *crl, u32 crl_size);
+s32 ES_AddTicket(
+    const signed_blob *tik,
+    u32 tik_size,
+    const signed_blob *certificates,
+    u32 certificates_size,
+    const signed_blob *crl,
+    u32 crl_size
+);
 ```
 
 ### ES_DeleteTicket
@@ -325,7 +365,14 @@ s32 ES_ReimportTitleInit(const signed_blob *tmd, u32 tmd_size);
 **Wii only**
 
 ```c
-s32 ES_AddTitleStart(const signed_blob *tmd, u32 tmd_size, const signed_blob *certificatess, u32 certificatess_size, const signed_blob *crl, u32 crl_size);
+s32 ES_AddTitleStart(
+    const signed_blob *tmd,
+    u32 tmd_size,
+    const signed_blob *certificatess,
+    u32 certificatess_size,
+    const signed_blob *crl,
+    u32 crl_size
+);
 ```
 
 ### ES_AddContentStart
@@ -373,7 +420,18 @@ s32 ES_AddTitleCancel(void);
 **Wii only**
 
 ```c
-s32 ES_ImportBoot(const signed_blob *tik, u32 tik_size, const signed_blob *tik_certs, u32 tik_certs_size, const signed_blob *tmd, u32 tmd_size, const signed_blob *tmd_certs, u32 tmd_certs_size, const u8 *content, u32 content_size);
+s32 ES_ImportBoot(
+    const signed_blob *tik,
+    u32 tik_size,
+    const signed_blob *tik_certs,
+    u32 tik_certs_size,
+    const signed_blob *tmd,
+    u32 tmd_size,
+    const signed_blob *tmd_certs,
+    u32 tmd_certs_size,
+    const u8 *content,
+    u32 content_size
+);
 ```
 
 ### ES_OpenContent
@@ -437,7 +495,13 @@ s32 ES_DeleteTitleContent(u64 titleID);
 **Wii only**
 
 ```c
-s32 ES_Encrypt(u32 keynum, u32 *iv, const void *source, u32 size, void *dest);
+s32 ES_Encrypt(
+    u32 keynum,
+    u32 *iv,
+    const void *source,
+    u32 size,
+    void *dest
+);
 ```
 
 ### ES_Decrypt
@@ -445,7 +509,13 @@ s32 ES_Encrypt(u32 keynum, u32 *iv, const void *source, u32 size, void *dest);
 **Wii only**
 
 ```c
-s32 ES_Decrypt(u32 keynum, u32 *iv, const void *source, u32 size, void *dest);
+s32 ES_Decrypt(
+    u32 keynum,
+    u32 *iv,
+    const void *source,
+    u32 size,
+    void *dest
+);
 ```
 
 ### ES_Sign
@@ -453,7 +523,12 @@ s32 ES_Decrypt(u32 keynum, u32 *iv, const void *source, u32 size, void *dest);
 **Wii only**
 
 ```c
-s32 ES_Sign(const void *source, u32 size, u8 *ap_signature, signed_blob *ap_certificate);
+s32 ES_Sign(
+    const void *source,
+    u32 size,
+    u8 *ap_signature,
+    signed_blob *ap_certificate
+);
 ```
 
 ### ES_VerifySign
@@ -461,7 +536,13 @@ s32 ES_Sign(const void *source, u32 size, u8 *ap_signature, signed_blob *ap_cert
 **Wii only**
 
 ```c
-s32 ES_VerifySign(const void *source, u32 size, const u8 *ap_signature, const signed_blob *certificates, u32 certificates_size);
+s32 ES_VerifySign(
+    const void *source,
+    u32 size,
+    const u8 *ap_signature,
+    const signed_blob *certificates,
+    u32 certificates_size
+);
 ```
 
 ### ES_GetDeviceCert
@@ -511,7 +592,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define TMD_SIZE(x)
+#define TMD_SIZE(x) (((x)->num_contents)*sizeof(tmd_content) + sizeof(tmd))
 ```
 
 ### TMD_CONTENTS
@@ -519,7 +600,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define TMD_CONTENTS(x)
+#define TMD_CONTENTS(x) ((x)->contents)
 ```
 
 ### IS_VALID_SIGNATURE
@@ -543,7 +624,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define SIGNATURE_SIG(x)
+#define SIGNATURE_SIG(x) (((u8*)x)+4)
 ```
 
 ### IS_VALID_CERT
@@ -567,7 +648,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define SIGNATURE_PAYLOAD(x)
+#define SIGNATURE_PAYLOAD(x) ((void *)(((u8*)(x)) + SIGNATURE_SIZE(x)))
 ```
 
 ### SIGNED_TMD_SIZE
@@ -575,7 +656,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define SIGNED_TMD_SIZE(x)
+#define SIGNED_TMD_SIZE(x) ( TMD_SIZE((tmd*)SIGNATURE_PAYLOAD(x)) + SIGNATURE_SIZE(x))
 ```
 
 ### SIGNED_TIK_SIZE
@@ -583,7 +664,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define SIGNED_TIK_SIZE(x)
+#define SIGNED_TIK_SIZE(x) ( sizeof(tik) + SIGNATURE_SIZE(x) )
 ```
 
 ### SIGNED_CERT_SIZE
@@ -591,7 +672,7 @@ const signed_blob *ES_NextCert(const signed_blob *certs);
 **Wii only**
 
 ```c
-#define SIGNED_CERT_SIZE(x)
+#define SIGNED_CERT_SIZE(x) ( CERTIFICATE_SIZE((cert_header*)SIGNATURE_PAYLOAD(x)) + SIGNATURE_SIZE(x))
 ```
 
 ## Structures

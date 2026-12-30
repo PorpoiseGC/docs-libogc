@@ -111,7 +111,12 @@ int DI_ReadDVD(void *buf, uint32_t len, uint32_t lba);
 ### DI_ReadDVDAsync
 
 ```c
-int DI_ReadDVDAsync(void *buf, uint32_t len, uint32_t lba, ipccallback ipc_cb);
+int DI_ReadDVDAsync(
+    void *buf,
+    uint32_t len,
+    uint32_t lba,
+    ipccallback ipc_cb
+);
 ```
 
 ### DI_Read
@@ -179,11 +184,11 @@ int DI_ClosePartition(void);
 ### DI_DriveID
 
 ```c
-struct DI_DriveID {
+typedef struct{
     uint16_t rev;
     uint16_t dev_code;
     uint32_t rel_date;
-};
+}DI_DriveID;
 ```
 
 ## Types

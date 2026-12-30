@@ -9,7 +9,7 @@
 ### DISC_INTERFACE
 
 ```c
-typedef struct DISC_INTERFACE_STRUCT {
+struct DISC_INTERFACE_STRUCT {
     unsigned long ioType;
     unsigned long features;
     FN_MEDIUM_STARTUP startup;
@@ -18,7 +18,8 @@ typedef struct DISC_INTERFACE_STRUCT {
     FN_MEDIUM_WRITESECTORS writeSectors;
     FN_MEDIUM_CLEARSTATUS clearStatus;
     FN_MEDIUM_SHUTDOWN shutdown;
-} DISC_INTERFACE;
+};
+typedef struct DISC_INTERFACE_STRUCT DISC_INTERFACE;
 ```
 
 ## Types

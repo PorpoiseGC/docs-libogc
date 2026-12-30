@@ -41,7 +41,7 @@ MK_INLINE KIrqHandlerFn KIrqClear(KIrqId id);
 ### IRQMASK
 
 ```c
-#define IRQMASK(_irq)
+#define IRQMASK(_irq) PPCBIT(_irq)
 ```
 
 ## Types

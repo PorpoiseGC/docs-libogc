@@ -9,7 +9,11 @@
 ### KMailboxPrepare
 
 ```c
-MK_INLINE void KMailboxPrepare(KMailbox *mb, uptr *slots, unsigned num_slots);
+MK_INLINE void KMailboxPrepare(
+    KMailbox *mb,
+    uptr *slots,
+    unsigned num_slots
+);
 ```
 
 ### KMailboxTrySend
@@ -35,14 +39,14 @@ uptr KMailboxRecv(KMailbox *mb);
 ### KMailbox
 
 ```c
-struct KMailbox {
-    uptr *slots;
+typedef struct KMailbox {
+    uptr* slots;
     u16 num_slots;
     u16 cur_slot;
     u16 pending_slots;
     u8 send_waiters;
     u8 recv_waiters;
-};
+} KMailbox;
 ```
 
 ## Types

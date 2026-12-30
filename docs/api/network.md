@@ -111,7 +111,14 @@ s32 net_send(s32 s, const void *data, s32 size, u32 flags);
 ### net_sendto
 
 ```c
-s32 net_sendto(s32 s, const void *data, s32 len, u32 flags, struct sockaddr *to, socklen_t tolen);
+s32 net_sendto(
+    s32 s,
+    const void *data,
+    s32 len,
+    u32 flags,
+    struct sockaddr *to,
+    socklen_t tolen
+);
 ```
 
 ### net_recv
@@ -123,7 +130,14 @@ s32 net_recv(s32 s, void *mem, s32 len, u32 flags);
 ### net_recvfrom
 
 ```c
-s32 net_recvfrom(s32 s, void *mem, s32 len, u32 flags, struct sockaddr *from, socklen_t *fromlen);
+s32 net_recvfrom(
+    s32 s,
+    void *mem,
+    s32 len,
+    u32 flags,
+    struct sockaddr *from,
+    socklen_t *fromlen
+);
 ```
 
 ### net_read
@@ -141,19 +155,37 @@ s32 net_close(s32 s);
 ### net_select
 
 ```c
-s32 net_select(s32 maxfdp1, fd_set *readset, fd_set *writeset, fd_set *exceptset, struct timeval *timeout);
+s32 net_select(
+    s32 maxfdp1,
+    fd_set *readset,
+    fd_set *writeset,
+    fd_set *exceptset,
+    struct timeval *timeout
+);
 ```
 
 ### net_getsockopt
 
 ```c
-s32 net_getsockopt(s32 s, u32 level, u32 optname, const void *optval, socklen_t *optlen);
+s32 net_getsockopt(
+    s32 s,
+    u32 level,
+    u32 optname,
+    const void *optval,
+    socklen_t *optlen
+);
 ```
 
 ### net_setsockopt
 
 ```c
-s32 net_setsockopt(s32 s, u32 level, u32 optname, const void *optval, socklen_t optlen);
+s32 net_setsockopt(
+    s32 s,
+    u32 level,
+    u32 optname,
+    const void *optval,
+    socklen_t optlen
+);
 ```
 
 ### net_getsockname
@@ -197,67 +229,67 @@ struct hostent *net_gethostbyname(const char *addrString);
 ### IPTOS_TOS
 
 ```c
-#define IPTOS_TOS(tos)
+#define IPTOS_TOS(tos) ((tos) & IPTOS_TOS_MASK)
 ```
 
 ### IPTOS_PREC
 
 ```c
-#define IPTOS_PREC(tos)
+#define IPTOS_PREC(tos) ((tos) & IPTOS_PREC_MASK)
 ```
 
 ### FD_SET
 
 ```c
-#define FD_SET(n, p)
+#define FD_SET(n, p) ((p)->fd_bits[(n)/8] |=  (1 << ((n) & 7)))
 ```
 
 ### FD_CLR
 
 ```c
-#define FD_CLR(n, p)
+#define FD_CLR(n, p) ((p)->fd_bits[(n)/8] &= ~(1 << ((n) & 7)))
 ```
 
 ### FD_ISSET
 
 ```c
-#define FD_ISSET(n, p)
+#define FD_ISSET(n, p) ((p)->fd_bits[(n)/8] &   (1 << ((n) & 7)))
 ```
 
 ### FD_ZERO
 
 ```c
-#define FD_ZERO(p)
+#define FD_ZERO(p) memset((void*)(p),0,sizeof(*(p)))
 ```
 
 ### IP4_ADDR
 
 ```c
-#define IP4_ADDR(ipaddr, a, b, c, d)
+#define IP4_ADDR(ipaddr, a, b, c, d) (ipaddr)->s_addr = htonl(((u32)(a&0xff)<<24)|((u32)(b&0xff)<<16)|((u32)(c&0xff)<<8)|(u32)(d&0xff))
 ```
 
 ### ip4_addr1
 
 ```c
-#define ip4_addr1(ipaddr)
+#define ip4_addr1(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 24) & 0xff)
 ```
 
 ### ip4_addr2
 
 ```c
-#define ip4_addr2(ipaddr)
+#define ip4_addr2(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 16) & 0xff)
 ```
 
 ### ip4_addr3
 
 ```c
-#define ip4_addr3(ipaddr)
+#define ip4_addr3(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 8) & 0xff)
 ```
 
 ### ip4_addr4
 
 ```c
-#define ip4_addr4(ipaddr)
+#define ip4_addr4(ipaddr) ((u32)(ntohl((ipaddr)->s_addr)) & 0xff)
 ```
 
 ## Structures
@@ -265,9 +297,9 @@ struct hostent *net_gethostbyname(const char *addrString);
 ### fd_set
 
 ```c
-struct fd_set {
-    u8 fd_bits[(FD_SETSIZE+7)/8];
-};
+  typedef struct fd_set {
+    u8 fd_bits [(FD_SETSIZE+7)/8];
+  } fd_set;
 ```
 
 ### pollsd

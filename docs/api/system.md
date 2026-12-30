@@ -114,13 +114,24 @@ Create/initialize sysalarm structure.
 ### SYS_SetAlarm
 
 ```c
-s32 SYS_SetAlarm(syswd_t thealarm, const struct timespec *tp, alarmcallback cb, void *cbarg);
+s32 SYS_SetAlarm(
+    syswd_t thealarm,
+    const struct timespec *tp,
+    alarmcallback cb,
+    void *cbarg
+);
 ```
 
 ### SYS_SetPeriodicAlarm
 
 ```c
-s32 SYS_SetPeriodicAlarm(syswd_t thealarm, const struct timespec *tp_start, const struct timespec *tp_period, alarmcallback cb, void *cbarg);
+s32 SYS_SetPeriodicAlarm(
+    syswd_t thealarm,
+    const struct timespec *tp_start,
+    const struct timespec *tp_period,
+    alarmcallback cb,
+    void *cbarg
+);
 ```
 
 ### SYS_RemoveAlarm
@@ -288,7 +299,13 @@ u32 SYS_InitFont(sys_fontheader *font_data);
 ### SYS_GetFontTexture
 
 ```c
-void SYS_GetFontTexture(s32 c, void **image, s32 *xpos, s32 *ypos, s32 *width);
+void SYS_GetFontTexture(
+    s32 c,
+    void **image,
+    s32 *xpos,
+    s32 *ypos,
+    s32 *width
+);
 ```
 
 ### SYS_GetFontTexel
@@ -459,7 +476,7 @@ Prints the specified formatted text (works like printf).
 ### MEM_VIRTUAL_TO_PHYSICAL
 
 ```c
-#define MEM_VIRTUAL_TO_PHYSICAL(x)
+#define MEM_VIRTUAL_TO_PHYSICAL(x) (((u32)(x)) & ~SYS_BASE_UNCACHED)
 ```
 
 Cast virtual address to physical address, e.g. 0x8xxxxxxx -\> 0x0xxxxxxx
@@ -467,7 +484,7 @@ Cast virtual address to physical address, e.g. 0x8xxxxxxx -\> 0x0xxxxxxx
 ### MEM_PHYSICAL_TO_K0
 
 ```c
-#define MEM_PHYSICAL_TO_K0(x)
+#define MEM_PHYSICAL_TO_K0(x) (void*)((u32)(x) + SYS_BASE_CACHED)
 ```
 
 Cast physical address to cached virtual address, e.g. 0x0xxxxxxx -\> 0x8xxxxxxx
@@ -475,7 +492,7 @@ Cast physical address to cached virtual address, e.g. 0x0xxxxxxx -\> 0x8xxxxxxx
 ### MEM_PHYSICAL_TO_K1
 
 ```c
-#define MEM_PHYSICAL_TO_K1(x)
+#define MEM_PHYSICAL_TO_K1(x) (void*)((u32)(x) + SYS_BASE_UNCACHED)
 ```
 
 Cast physical address to uncached virtual address, e.g. 0x0xxxxxxx -\> 0xCxxxxxxx
@@ -483,7 +500,7 @@ Cast physical address to uncached virtual address, e.g. 0x0xxxxxxx -\> 0xCxxxxxx
 ### MEM_K0_TO_PHYSICAL
 
 ```c
-#define MEM_K0_TO_PHYSICAL(x)
+#define MEM_K0_TO_PHYSICAL(x) (void*)((u32)(x) - SYS_BASE_CACHED)
 ```
 
 Cast physical address to cached virtual address, e.g. 0x0xxxxxxx -\> 0x8xxxxxxx
@@ -491,7 +508,7 @@ Cast physical address to cached virtual address, e.g. 0x0xxxxxxx -\> 0x8xxxxxxx
 ### MEM_K1_TO_PHYSICAL
 
 ```c
-#define MEM_K1_TO_PHYSICAL(x)
+#define MEM_K1_TO_PHYSICAL(x) (void*)((u32)(x) - SYS_BASE_UNCACHED)
 ```
 
 Cast physical address to uncached virtual address, e.g. 0x0xxxxxxx -\> 0xCxxxxxxx
@@ -499,7 +516,7 @@ Cast physical address to uncached virtual address, e.g. 0x0xxxxxxx -\> 0xCxxxxxx
 ### MEM_K0_TO_K1
 
 ```c
-#define MEM_K0_TO_K1(x)
+#define MEM_K0_TO_K1(x) (void*)((u32)(x) + (SYS_BASE_UNCACHED - SYS_BASE_CACHED))
 ```
 
 Cast cached virtual address to uncached virtual address, e.g. 0x8xxxxxxx -\> 0xCxxxxxxx
@@ -507,7 +524,7 @@ Cast cached virtual address to uncached virtual address, e.g. 0x8xxxxxxx -\> 0xC
 ### MEM_K1_TO_K0
 
 ```c
-#define MEM_K1_TO_K0(x)
+#define MEM_K1_TO_K0(x) (void*)((u32)(x) - (SYS_BASE_UNCACHED - SYS_BASE_CACHED))
 ```
 
 Cast uncached virtual address to cached virtual address, e.g. 0xCxxxxxxx -\> 0x8xxxxxxx
@@ -517,7 +534,7 @@ Cast uncached virtual address to cached virtual address, e.g. 0xCxxxxxxx -\> 0x8
 ### syssram
 
 ```c
-typedef struct _syssram {
+struct _syssram {
     u16 checksum;
     u16 checksum_inv;
     u32 ead0;
@@ -527,7 +544,8 @@ typedef struct _syssram {
     u8 ntd;
     u8 lang;
     u8 flags;
-} syssram;
+};
+typedef struct _syssram syssram;
 ```
 
 holds the stored configuration value from the system SRAM area
@@ -546,7 +564,7 @@ holds the stored configuration value from the system SRAM area
 ### syssramex
 
 ```c
-typedef struct _syssramex {
+struct _syssramex {
     u8 flash_id[2][12];
     u32 wirelessKbd_id;
     u16 wirelessPad_id[4];
@@ -555,7 +573,8 @@ typedef struct _syssramex {
     u8 flashID_chksum[2];
     u16 gbs;
     u16 __padding1;
-} syssramex;
+};
+typedef struct _syssramex syssramex;
 ```
 
 holds the stored configuration value from the extended SRAM area
@@ -574,7 +593,7 @@ holds the stored configuration value from the extended SRAM area
 ### sys_fontheader
 
 ```c
-typedef struct _sys_fontheader {
+struct _sys_fontheader {
     u16 font_type;
     u16 first_char;
     u16 last_char;
@@ -598,17 +617,19 @@ typedef struct _sys_fontheader {
     u8 c1;
     u8 c2;
     u8 c3;
-} sys_fontheader;
+};
+typedef struct _sys_fontheader sys_fontheader;
 ```
 
 ### sys_resetinfo
 
 ```c
-typedef struct _sys_resetinfo {
+struct _sys_resetinfo {
     lwp_node node;
     resetfunction func;
     u32 prio;
-} sys_resetinfo;
+};
+typedef struct _sys_resetinfo sys_resetinfo;
 ```
 
 ## Types

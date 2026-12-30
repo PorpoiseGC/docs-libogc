@@ -45,13 +45,23 @@ s32 sdgecko_readStatus(s32 drv_no);
 ### sdgecko_readSectors
 
 ```c
-s32 sdgecko_readSectors(s32 drv_no, u32 sector_no, u32 num_sectors, void *buf);
+s32 sdgecko_readSectors(
+    s32 drv_no,
+    u32 sector_no,
+    u32 num_sectors,
+    void *buf
+);
 ```
 
 ### sdgecko_writeSectors
 
 ```c
-s32 sdgecko_writeSectors(s32 drv_no, u32 sector_no, u32 num_sectors, const void *buf);
+s32 sdgecko_writeSectors(
+    s32 drv_no,
+    u32 sector_no,
+    u32 num_sectors,
+    const void *buf
+);
 ```
 
 ### sdgecko_doUnmount
@@ -83,31 +93,31 @@ card_addressing_type_t sdgecko_getAddressingType(s32 drv_no);
 ### MANUFACTURER_ID
 
 ```c
-#define MANUFACTURER_ID(drv_no)
+#define MANUFACTURER_ID(drv_no) ((u8)(g_CID[drv_no][0]))
 ```
 
 ### READ_BL_LEN
 
 ```c
-#define READ_BL_LEN(drv_no)
+#define READ_BL_LEN(drv_no) ((u8)(g_CSD[drv_no][5]&0x0f))
 ```
 
 ### WRITE_BL_LEN
 
 ```c
-#define WRITE_BL_LEN(drv_no)
+#define WRITE_BL_LEN(drv_no) ((u8)((g_CSD[drv_no][12]&0x03)<<2)|((g_CSD[drv_no][13]>>6)&0x03))
 ```
 
 ### C_SIZE
 
 ```c
-#define C_SIZE(drv_no)
+#define C_SIZE(drv_no) ((u16)(((g_CSD[drv_no][6]&0x03)<<10)|(g_CSD[drv_no][7]<<2)|((g_CSD[drv_no][8]>>6)&0x03)))
 ```
 
 ### C_SIZE_MULT
 
 ```c
-#define C_SIZE_MULT(drv_no)
+#define C_SIZE_MULT(drv_no) ((u8)((g_CSD[drv_no][9]&0x03)<<1)|((g_CSD[drv_no][10]>>7)&0x01))
 ```
 
 ## Types

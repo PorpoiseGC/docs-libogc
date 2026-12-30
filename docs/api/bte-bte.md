@@ -45,7 +45,11 @@ s32 BTE_InitSub(btecallback cb);
 ### BTE_ReadStoredLinkKey
 
 ```c
-s32 BTE_ReadStoredLinkKey(struct linkkey_info *keys, u8 max_cnt, btecallback cb);
+s32 BTE_ReadStoredLinkKey(
+    struct linkkey_info *keys,
+    u8 max_cnt,
+    btecallback cb
+);
 ```
 
 ### BTE_ReadBdAddr
@@ -57,7 +61,12 @@ s32 BTE_ReadBdAddr(struct bd_addr *bdaddr, btecallback cb);
 ### BTE_SetEvtFilter
 
 ```c
-s32 BTE_SetEvtFilter(u8 filter_type, u8 filter_cond_type, u8 *cond, btecallback cb);
+s32 BTE_SetEvtFilter(
+    u8 filter_type,
+    u8 filter_cond_type,
+    u8 *cond,
+    btecallback cb
+);
 ```
 
 ### BTE_ReadRemoteName

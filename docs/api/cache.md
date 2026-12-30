@@ -339,7 +339,7 @@ void LCAllocTags(BOOL, void *, u32);
 ### LCGetBase
 
 ```c
-#define LCGetBase()
+#define LCGetBase() ((void*)LC_BASE)
 ```
 
 ## Constants

@@ -9,19 +9,19 @@
 ### major
 
 ```c
-#define major(dev)
+#define major(dev) ((unsigned int) ((dev) >> MINORBITS))
 ```
 
 ### minor
 
 ```c
-#define minor(dev)
+#define minor(dev) ((unsigned int) ((dev) & MINORMASK))
 ```
 
 ### mkdev
 
 ```c
-#define mkdev(ma, mi)
+#define mkdev(ma, mi) (((ma) << MINORBITS) | (mi))
 ```
 
 ## Constants

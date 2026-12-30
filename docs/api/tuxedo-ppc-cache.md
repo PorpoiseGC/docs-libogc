@@ -9,7 +9,10 @@
 ### PPCDCacheFlushAsync
 
 ```c
-MK_EXTERN_C_START void PPCDCacheFlushAsync(const volatile void *buf, size_t size);
+MK_EXTERN_C_START void PPCDCacheFlushAsync(
+    const volatile void *buf,
+    size_t size
+);
 ```
 
 ### PPCDCacheFlush

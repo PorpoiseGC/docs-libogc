@@ -156,13 +156,26 @@ s32 DVD_ReadPrio(dvdcmdblk *block, void *buf, u32 len, s64 offset, s32 prio);
 ### DVD_ReadAbsAsyncPrio
 
 ```c
-s32 DVD_ReadAbsAsyncPrio(dvdcmdblk *block, void *buf, u32 len, s64 offset, dvdcbcallback cb, s32 prio);
+s32 DVD_ReadAbsAsyncPrio(
+    dvdcmdblk *block,
+    void *buf,
+    u32 len,
+    s64 offset,
+    dvdcbcallback cb,
+    s32 prio
+);
 ```
 
 ### DVD_ReadAbsAsyncForBS
 
 ```c
-s32 DVD_ReadAbsAsyncForBS(dvdcmdblk *block, void *buf, u32 len, s64 offset, dvdcbcallback cb);
+s32 DVD_ReadAbsAsyncForBS(
+    dvdcmdblk *block,
+    void *buf,
+    u32 len,
+    s64 offset,
+    dvdcbcallback cb
+);
 ```
 
 ### DVD_SeekPrio
@@ -174,7 +187,12 @@ s32 DVD_SeekPrio(dvdcmdblk *block, s64 offset, s32 prio);
 ### DVD_SeekAbsAsyncPrio
 
 ```c
-s32 DVD_SeekAbsAsyncPrio(dvdcmdblk *block, s64 offset, dvdcbcallback cb, s32 prio);
+s32 DVD_SeekAbsAsyncPrio(
+    dvdcmdblk *block,
+    s64 offset,
+    dvdcbcallback cb,
+    s32 prio
+);
 ```
 
 ### DVD_CancelAllAsync
@@ -224,13 +242,13 @@ dvddrvinfo *DVD_GetDriveInfo(void);
 ### DVD_SetUserData
 
 ```c
-#define DVD_SetUserData(block, data)
+#define DVD_SetUserData(block, data) ((block)->usrdata = (data))
 ```
 
 ### DVD_GetUserData
 
 ```c
-#define DVD_GetUserData(block)
+#define DVD_GetUserData(block) ((block)->usrdata)
 ```
 
 ## Structures
@@ -238,7 +256,7 @@ dvddrvinfo *DVD_GetDriveInfo(void);
 ### dvddiskid
 
 ```c
-typedef struct _dvddiskid {
+struct _dvddiskid {
     s8 gamename[4];
     s8 company[2];
     u8 disknum;
@@ -246,7 +264,8 @@ typedef struct _dvddiskid {
     u8 streaming;
     u8 streambufsize;
     u8 pad[22];
-} dvddiskid;
+};
+typedef struct _dvddiskid dvddiskid;
 ```
 
 forward typedef for struct [`_dvddiskid`](#dvddiskid)
@@ -266,7 +285,7 @@ This structure holds the game vendors copyright informations. Additionally it ho
 ### dvdcmdblk
 
 ```c
-typedef struct _dvdcmdblk {
+struct _dvdcmdblk {
     lwp_node node;
     u32 cmd;
     s32 state;
@@ -278,7 +297,8 @@ typedef struct _dvdcmdblk {
     dvddiskid *id;
     dvdcbcallback cb;
     void *usrdata;
-} dvdcmdblk;
+};
+typedef struct _dvdcmdblk dvdcmdblk;
 ```
 
 forward typedef for struct [`_dvdcmdblk`](#dvdcmdblk)
@@ -288,12 +308,13 @@ This structure is used internally to control the requested operation.
 ### dvddrvinfo
 
 ```c
-typedef struct _dvddrvinfo {
+struct _dvddrvinfo {
     u16 rev_level;
     u16 dev_code;
     u32 rel_date;
     u8 pad[24];
-} dvddrvinfo;
+};
+typedef struct _dvddrvinfo dvddrvinfo;
 ```
 
 forward typedef for struct [`_dvddrvinfo`](#dvddrvinfo)
@@ -309,12 +330,13 @@ This structure structure holds the drive version infromation. Use [`DVD_Inquiry(
 ### dvdfileinfo
 
 ```c
-typedef struct _dvdfileinfo {
+struct _dvdfileinfo {
     dvdcmdblk block;
     u32 addr;
     u32 len;
     dvdcallback cb;
-} dvdfileinfo;
+};
+typedef struct _dvdfileinfo dvdfileinfo;
 ```
 
 forward typedef for struct [`_dvdfileinfo`](#dvdfileinfo)

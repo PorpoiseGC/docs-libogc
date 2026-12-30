@@ -29,7 +29,15 @@ s32 AES_Close(void);
 **Wii only**
 
 ```c
-s32 AES_Decrypt(const void *key, u32 key_size, void *iv, u32 iv_size, const void *in_data, void *out_data, u32 data_size);
+s32 AES_Decrypt(
+    const void *key,
+    u32 key_size,
+    void *iv,
+    u32 iv_size,
+    const void *in_data,
+    void *out_data,
+    u32 data_size
+);
 ```
 
 ### AES_Encrypt
@@ -37,7 +45,15 @@ s32 AES_Decrypt(const void *key, u32 key_size, void *iv, u32 iv_size, const void
 **Wii only**
 
 ```c
-s32 AES_Encrypt(const void *key, u32 key_size, void *iv, u32 iv_size, const void *in_data, void *out_data, u32 data_size);
+s32 AES_Encrypt(
+    const void *key,
+    u32 key_size,
+    void *iv,
+    u32 iv_size,
+    const void *in_data,
+    void *out_data,
+    u32 data_size
+);
 ```
 
 ## Constants
