@@ -1,3 +1,4 @@
+import re
 """One test for each program in docs/ and tests/, by name. `save:again` is a second test of the program `save`. See tools/test_samples.py."""
 import struct
 
@@ -131,6 +132,15 @@ def network_none(gc): gc.see('There is no network', 60)
 def memory(gc): gc.see(r'The sound memory has 16777216 bytes\n\s*The copy is right')
 def debugging(gc): gc.wait_log(r'(?m)^score is 7$'); gc.see('The score is 7')
 
-TESTS = {'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
+def faults(gc):
+    text = gc.see('ready for a press', 60) and gc.on_tv()
+    for _ in range(14): gc.hold('A'); gc.wait(.15); gc.release('A'); gc.wait(.15)
+    gc.see('end of faults', 10); text += gc.on_tv()
+    for line in ('K width 320: right 1984 wrong 0 missed 0', '2J width 320: right 76800 wrong 0 missed 0', 'thread without memory -1, trylock 1', ' 0 us later: connected 0, press again 1', 'icon speed 0004, should be 0005', 'second call while writing (1): -1', '12000 us later: connected 1, press again 0'): gc.expect(line in text, f'not true: {line}. The TV shows:\n{text}')
+    after, white, red = re.search(r'after 0m (\w+), after 39m (\w+), never reset (\w+)', text).groups(); gc.expect(white != red and (after != red), 'the color codes work in another way')
+def volume(gc): gc.see('playing'); gc.wait(.5); top = loud(gc.sound(.5)[0]); gc.expect(top < 50, f'volume 256 is {top} loud')
+def drive(gc): gc.see('asked: ok 1, the data is there 0, a frame later 1'); gc.see('not asked: ok 1, the data is there 1')
+drive.disc = DISC
+TESTS = {'drive': drive, 'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims,
          'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-change': disc_change, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'debugging': debugging}

@@ -139,7 +139,7 @@ Reference: [`PAD_ScanPads`](api/pad.md#pad_scanpads)
 
 ## If a press gets lost
 
-- **[`PAD_ScanPads`](api/pad.md#pad_scanpads) runs twice in a frame.** The second call clears [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown). Call it in one place only.
+- **[`PAD_ScanPads`](api/pad.md#pad_scanpads) runs twice in a frame.** A second call after a millisecond clears [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), and an immediate one keeps it. Call it in one place only.
 - **The program waits for something else,** such as a memory card. A press that begins and ends in that time is not seen. Do slow work in [a thread](threads.md).
 
 ## If a press counts twice

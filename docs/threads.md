@@ -22,7 +22,7 @@ Reference: [`LWP_CreateThread`](api/lwp.md#lwp_createthread)
 
 `500000` is the argument that `count_primes` gets. [Count in the background](sample-primes.md) is the whole program.
 
-Check for an error with `!= 0`. libogc returns negative error numbers and libogc2 positive ones, so the same check works with both.
+Check for an error with `!= 0`. libogc returns -1 for most errors and libogc2 a positive number, so the same check works with both.
 
 ## End a thread
 

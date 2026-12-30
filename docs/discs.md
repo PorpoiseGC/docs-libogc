@@ -10,7 +10,7 @@ Call [`DVD_Init`](api/dvd.md#dvd_init) once before you use the drive.
 
 A disc that you make on a computer has the ISO 9660 file system. Add [`#include <iso9660.h>`](api/iso9660.md) and `#include <string.h>`, and put `-liso9660` before `-logc` in the Makefile.
 
-libogc's own functions for the drive, in `__io_gcdvd`, have two faults: a read can return the data of the read before it, and [`ISO9660_Mount`](api/iso9660.md#iso9660_mount) can hang. These two functions avoid both:
+When libogc's own `isInserted` in `__io_gcdvd` comes just before a read, the read returns before its data is in memory, and files do not open. These two functions avoid that:
 
 ```c
 // libogc's own functions for the drive return before the data is there, and need aligned memory.
