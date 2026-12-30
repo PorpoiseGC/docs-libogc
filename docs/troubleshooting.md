@@ -8,6 +8,7 @@ Find what you see in the first column.
 | --- | --- |
 | `gamecube_rules: No such file or directory` | Run `make` in the container, as in [Getting started](getting-started.md#build-a-program). Without Docker, check that `DEVKITPPC` is set |
 | `missing separator` | Start the lines below a target in the Makefile with a tab, not with spaces |
+| `undefined reference to 'net_gethostbyname'` | It is only for the Wii. [Use an address](network.md#connect-to-a-computer) in place of a name |
 | `undefined reference to 'ASND_Init'`, or another function | Add the library to `LIBS`, before `-logc`. [The libraries](#libraries-to-link) lists them |
 | `fat.h: No such file or directory` | Install the package `libfat-ogc` |
 | `too few arguments to function 'if_config'` | The code is for libogc2 or an old libogc. Add the number of tries, as in [Network](network.md#get-an-address) |

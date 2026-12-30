@@ -1,18 +1,37 @@
 // A test program with the examples of docs/discs.md. tools/test_samples.py checks that each example there is in a program like this one.
 #include "screen.h"
 #include <iso9660.h>
+#include <string.h>
 
-static u8 sector[2048] ATTRIBUTE_ALIGN(32);
+// libogc's own functions for the drive return before the data is there, and need aligned memory.
+static u8 sectors[16][2048] ATTRIBUTE_ALIGN(32);
 
-int main(void)
+static bool disc_is_in(void) { return true; }
+
+static bool read_sectors(sec_t first, sec_t count, void *to)
 {
 	dvdcmdblk command;
 
+	for (sec_t done = 0; done < count; done += 16) {
+		int now = count - done < 16 ? count - done : 16;
+		if (DVD_ReadPrio(&command, sectors, now * 2048, (s64)(first + done) * 2048, 2) < 0)
+			return false;
+		memcpy((u8 *)to + done * 2048, sectors, now * 2048);
+	}
+	return true;
+}
+
+int main(void)
+{
 	start_screen();
 	printf("\n\n");
 	DVD_Init();
 
-	if (!ISO9660_Mount("dvd", &__io_gcdvd))
+	DISC_INTERFACE drive = __io_gcdvd;
+	drive.isInserted = disc_is_in;
+	drive.readSectors = read_sectors;
+
+	if (!ISO9660_Mount("dvd", &drive))
 		printf("  The disc has no files that we can read\n");
 	else
 		printf("  The disc is called %s\n", ISO9660_GetVolumeLabel("dvd"));
@@ -25,13 +44,6 @@ int main(void)
 		fclose(file);
 	}
 	ISO9660_Unmount("dvd");
-
-	if (DVD_Mount() < 0)
-		printf("  There is no disc\n");
-	else if (DVD_ReadPrio(&command, sector, sizeof sector, 0, 2) < 0)
-		printf("  The disc cannot be read\n");
-	else
-		printf("  The game code is %.6s\n", (char *)sector);
 
 	while (SYS_MainLoop())
 		VIDEO_WaitVSync();
