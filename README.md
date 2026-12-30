@@ -4,7 +4,7 @@
 
 These docs describe **[libogc v3.2.1](https://github.com/devkitPro/libogc/tree/959871c08ed80d1a63b258bc207218623ea1b0e5)**, of 2026-10-15.
 
-These are not the official docs. The libogc project does not maintain them.
+The docs here are not the official ones. The libogc project does not maintain them.
 
 - [Getting started](docs/getting-started.md): get the library and build a program.
 - [Troubleshooting](docs/troubleshooting.md): what to do when it does not build or run.
@@ -12,6 +12,11 @@ These are not the official docs. The libogc project does not maintain them.
 - **Go further:** [3D](docs/3d.md), [files on an SD card](docs/files.md), [network](docs/network.md), [discs](docs/discs.md), [memory](docs/memory.md), [time](docs/time.md), [threads](docs/threads.md) and [debugging](docs/debugging.md).
 - **Sample programs:** [a ball that moves](docs/sample-ball.md), [a cube that turns](docs/sample-cube.md), [a counter that saves](docs/sample-counter.md) and [count in the background](docs/sample-primes.md).
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
+- [Releases](docs/releases/README.md): what changed in each version of libogc.
+
+## Take part
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to send a change, and [WRITING.md](WRITING.md) has the rules for the pages. [AGENTS.md](AGENTS.md) lists the generated files and the steps for an update.
 
 ## Regenerate
 
@@ -21,13 +26,23 @@ You need Node 22 or newer, git and Docker. Doxygen runs in a container, so you d
 node tools/generate.mjs
 ```
 
-This downloads libogc at the commit in `library.json`, reads its headers, and writes `docs/api`, `toc.yaml`, the version at the top of this page, and the line `Reference:` below each C example. Do not edit those by hand. On the site, the edit button of an API page opens the header in libogc's own repository.
+The command downloads libogc at the commit in `library.json`, reads its headers, and writes `docs/api`, `toc.yaml`, the version at the top of this page, and the line `Reference:` below each C example. Do not edit those by hand. On the site, the edit button of an API page opens the header in libogc's own repository.
 
 To document a newer version, change `commit`, `version` and `date` in `library.json`, then run it again. After changing only the generator, `node tools/generate.mjs --again` skips the download and Doxygen.
 
+## Add a new release
+
+Run the second tool:
+
+```sh
+node tools/releases.mjs
+```
+
+This gets the releases of libogc from GitHub, and the commits of versions without release notes from git. It writes `releases.json`, `docs/releases` and their part of `toc.yaml`. The releases do not depend on the version that the API reference describes. The tool tells you when a newer version exists. [AGENTS.md](AGENTS.md#update-to-a-new-version) has the steps for an update of everything.
+
 ## Describe a function
 
-Many functions have no comment in the headers. Add a file named after the page to `written/`, such as `written/dvd.md`, with a `###` heading for each function. The generator puts your text on the page. It stops if the function is gone, or if the headers describe it now.
+Many functions have no comment in the headers. Add a file named after the page to `written/`, such as `written/dvd.md`, with a `###` heading for each function. The generator puts your text on the page. It stops if the function is gone, or if the headers describe it.
 
 The tools are the same in [docs-libogc2](https://github.com/PorpoiseGC/docs-libogc2). Change both.
 

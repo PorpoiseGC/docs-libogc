@@ -80,6 +80,8 @@ Close a file as soon as it is written. If the player switches the console off be
 
 ## List a folder
 
+This prints the name of each file, and puts `/` after a folder:
+
 ```c
 static void list_folder(const char *path)
 {

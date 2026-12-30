@@ -27,6 +27,8 @@ The function waits for the answer, and the screen stands still. Call it in [a th
 
 ## Connect to a computer
 
+This finds the address of a name and opens a TCP connection. It returns a number for the connection:
+
 ```c
 static s32 connect_to(const char *name, u16 port)
 {
@@ -90,6 +92,8 @@ Close each connection with [`net_close`](api/network.md#net_close).
 
 ## Load a web page
 
+Send a request, and print what comes back:
+
 ```c
 static void load_page(void)
 {
@@ -112,7 +116,7 @@ static void load_page(void)
 
 Reference: [`net_recv`](api/network.md#net_recv), [`net_close`](api/network.md#net_close)
 
-This works for `http` only. libogc has no code for `https`, and most sites need it. Put a small server of your own in between, or add a library for TLS.
+The example works for `http` only. libogc has no code for `https`, and most sites need it. Put a small server of your own in between, or add a library for TLS.
 
 ## Use standard sockets
 

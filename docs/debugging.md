@@ -25,7 +25,7 @@ CON_EnableGecko(1, false);
 
 Reference: [`CON_EnableGecko`](api/console.md#con_enablegecko)
 
-0 is Slot A and 1 is Slot B. Without an adapter, write to a file on [an SD card](files.md), and close it after each message, so that the text is still there after a crash. With a [network adapter](network.md), send the messages to your computer.
+0 is Slot A and 1 is Slot B. Without a USB Gecko, write to a file on [an SD card](files.md). Close it after each message, so that the text is still there after a crash. With a [network adapter](network.md), send the messages to your computer.
 
 ## Read the crash screen
 

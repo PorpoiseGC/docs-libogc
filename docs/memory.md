@@ -2,7 +2,7 @@
 
 Share memory with the hardware without surprises, and use the second memory of the console. The references are for the [cache](api/cache.md) and the [sound memory](api/aram.md).
 
-The GameCube has 24 MB of main memory for your program, its data and two pictures for the TV. Nothing protects one part from another: a write to the wrong address changes something else, and the program may crash much later.
+The GameCube has 24 MB of main memory for your program, its data and two framebuffers, which hold what the TV shows. Nothing protects one part from another: a write to the wrong address changes something else, and the program may crash much later.
 
 ## Get memory
 
@@ -34,7 +34,7 @@ The processor keeps the data that it uses in a cache. The rest of the hardware s
 | The hardware writes and you read the result | [`DCInvalidateRange`](api/cache.md#dcinvalidaterange), and do not touch the memory until the hardware is done |
 | You run code that you loaded | [`DCFlushRange`](api/cache.md#dcflushrange), and then [`ICInvalidateRange`](api/cache.md#icinvalidaterange) |
 
-The cache works in pieces of 32 bytes. If your data does not start and end on such a piece, [`DCInvalidateRange`](api/cache.md#dcinvalidaterange) also throws away what you wrote next to it. That is why data for the hardware is aligned to 32 bytes.
+The cache works in pieces of 32 bytes. If your data does not start and end on such a piece, [`DCInvalidateRange`](api/cache.md#dcinvalidaterange) also throws away what you wrote next to it. Align data for the hardware to 32 bytes for this reason.
 
 The card, disc and ASND functions call these for you. GX does not.
 
@@ -42,7 +42,7 @@ The card, disc and ASND functions call these for you. GX does not.
 
 ## Use the sound memory
 
-The console has 16 MB more, called ARAM. The processor cannot use it directly. Copy data there that you need only now and then, such as the next level:
+The console has 16 MB more, called ARAM. The processor cannot use it directly. Copy data there that you need only sometimes, such as the next level:
 
 ```c
 AR_Init(NULL, 0);

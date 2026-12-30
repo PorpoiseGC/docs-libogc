@@ -82,7 +82,7 @@ ASND_SetVoice(0, VOICE_MONO_16BIT, RATE, 0, blocks[0], sizeof blocks[0], MID_VOL
 
 Reference: [`ASND_SetVoice`](api/asndlib.md#asnd_setvoice), [`VOICE_MONO_16BIT`](api/asndlib.md#voice-format), [`MID_VOLUME`](api/asndlib.md#voice-volume)
 
-`next_block` is [an interrupt callback](threads.md#work-in-an-interrupt-callback), so do not read files in it. Wake [a thread](threads.md#give-a-thread-jobs) that fills the block which just ended.
+`next_block` is [an interrupt callback](threads.md#work-in-an-interrupt-callback), so do not read files in it. Wake [a thread](threads.md#give-a-thread-jobs) that fills the block which ended.
 
 ## Play music files
 

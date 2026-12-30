@@ -76,6 +76,8 @@ Reference: [`CARD_WORKAREA_SIZE`](api/card.md#other-constants), [`ATTRIBUTE_ALIG
 
 ## Load
 
+Open the file, read whole sectors and check what is in them:
+
 ```c
 static s32 load_file(void)
 {

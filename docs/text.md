@@ -41,6 +41,8 @@ printf("  \x1b[31;1mGame over\x1b[0m\n");
 
 ## Clear the screen
 
+Print this code:
+
 ```c
 printf("\x1b[2J");
 ```
@@ -57,4 +59,4 @@ Reference: [`CON_GetMetrics`](api/console.md#con_getmetrics)
 
 ## Text in a game
 
-`printf` draws straight into the picture that the TV shows. It has one font and one size, and [drawing with GX](drawing.md) covers it. For text in a game, put the letters in a [texture](https://gamecube.guide/handbook/hardware/textures/) and [draw a part of it](drawing.md#draw-an-image) for each one.
+`printf` draws straight into the framebuffer that the TV shows. It has one font and one size, and [drawing with GX](drawing.md) covers it. For text in a game, put the characters in a [texture](https://gamecube.guide/handbook/hardware/textures/) and [draw a part of it](drawing.md#draw-an-image) for each one.

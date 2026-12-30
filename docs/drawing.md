@@ -13,9 +13,9 @@ Save this as `graphics.h`, beside the Makefile from [Getting started](getting-st
 #include <malloc.h>
 #include <string.h>
 
-// One picture is on the TV while you draw the other.
+// One framebuffer is on the TV while you draw into the other.
 static GXRModeObj *mode;
-static void *pictures[2];
+static void *framebuffers[2];
 static int next;
 
 static void start_graphics(void)
@@ -23,11 +23,11 @@ static void start_graphics(void)
 	VIDEO_Init();
 	mode = VIDEO_GetPreferredMode(NULL);
 	for (int i = 0; i < 2; i++) {
-		pictures[i] = MEM_K0_TO_K1(SYS_AllocateFramebuffer(mode));
-		VIDEO_ClearFrameBuffer(mode, pictures[i], COLOR_BLACK);
+		framebuffers[i] = MEM_K0_TO_K1(SYS_AllocateFramebuffer(mode));
+		VIDEO_ClearFrameBuffer(mode, framebuffers[i], COLOR_BLACK);
 	}
 	VIDEO_Configure(mode);
-	VIDEO_SetNextFramebuffer(pictures[0]);
+	VIDEO_SetNextFramebuffer(framebuffers[0]);
 	VIDEO_SetBlack(false);
 	VIDEO_Flush();
 	VIDEO_WaitVSync();
@@ -38,7 +38,7 @@ static void start_graphics(void)
 	memset(queue, 0, GX_FIFO_MINSIZE * 4);
 	GX_Init(queue, GX_FIFO_MINSIZE * 4);
 
-	// Draw on the whole picture, and copy all of it to the TV.
+	// Draw on the whole screen, and copy all of it to the TV.
 	GX_SetViewport(0, 0, mode->fbWidth, mode->efbHeight, 0, 1);
 	GX_SetScissor(0, 0, mode->fbWidth, mode->efbHeight);
 	GX_SetDispCopySrc(0, 0, mode->fbWidth, mode->efbHeight);
@@ -51,10 +51,10 @@ static void start_graphics(void)
 static void show_frame(void)
 {
 	GX_SetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE); // or the depths of this frame stay
-	GX_CopyDisp(pictures[next], GX_TRUE);     // GX_TRUE also clears for the next frame
+	GX_CopyDisp(framebuffers[next], GX_TRUE);     // GX_TRUE also clears for the next frame
 	GX_DrawDone();
 
-	VIDEO_SetNextFramebuffer(pictures[next]);
+	VIDEO_SetNextFramebuffer(framebuffers[next]);
 	VIDEO_Flush();
 	VIDEO_WaitVSync();
 	next ^= 1;
@@ -63,7 +63,7 @@ static void show_frame(void)
 
 Reference: [`GXRModeObj`](api/gx_struct.md#gxrmodeobj), [`VIDEO_Init`](api/video.md#video_init), [`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode), [`MEM_K0_TO_K1`](api/system.md#mem_k0_to_k1), [`SYS_AllocateFramebuffer`](api/system.md#sys_allocateframebuffer), [`VIDEO_ClearFrameBuffer`](api/video.md#video_clearframebuffer), [`COLOR_BLACK`](api/color.md#other-constants), [`VIDEO_Configure`](api/video.md#video_configure), [`VIDEO_SetNextFramebuffer`](api/video.md#video_setnextframebuffer), [`VIDEO_SetBlack`](api/video.md#video_setblack), [`VIDEO_Flush`](api/video.md#video_flush), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`GX_FIFO_MINSIZE`](api/gx-constants.md#other-constants), [`GX_Init`](api/gx.md#gx_init), [`GX_SetViewport`](api/gx.md#gx_setviewport), [`GX_SetScissor`](api/gx.md#gx_setscissor), [`GX_SetDispCopySrc`](api/gx.md#gx_setdispcopysrc), [`GX_SetDispCopyDst`](api/gx.md#gx_setdispcopydst), [`GX_SetDispCopyYScale`](api/gx.md#gx_setdispcopyyscale), [`GX_GetYScaleFactor`](api/gx.md#gx_getyscalefactor), [`GX_SetCopyFilter`](api/gx.md#gx_setcopyfilter), [`GX_TRUE`](api/gx-constants.md#other-constants), [`GX_SetFieldMode`](api/gx.md#gx_setfieldmode), [`GX_ENABLE`](api/gx-constants.md#other-constants), [`GX_DISABLE`](api/gx-constants.md#other-constants), [`GX_SetCullMode`](api/gx.md#gx_setcullmode), [`GX_CULL_NONE`](api/gx-constants.md#backface-culling-mode), [`GX_SetZMode`](api/gx.md#gx_setzmode), [`GX_LEQUAL`](api/gx-constants.md#compare-type), [`GX_CopyDisp`](api/gx.md#gx_copydisp), [`GX_DrawDone`](api/gx.md#gx_drawdone)
 
-GX draws into memory of its own. `show_frame` copies the result to main memory, where the TV gets it. With two pictures, the TV never shows one that is half done.
+GX draws into memory of its own. `show_frame` copies the result to main memory, where the TV gets it. With two framebuffers, the TV never shows a frame that is half done.
 
 ## Draw in each frame
 
@@ -108,11 +108,11 @@ static void draw_flat(void)
 
 Reference: [`Mtx44`](api/gu.md#mtx44), [`guOrtho`](api/gu.md#guortho), [`GX_LoadProjectionMtx`](api/gx.md#gx_loadprojectionmtx), [`GX_ORTHOGRAPHIC`](api/gx-constants.md#other-constants), [`guMtxTrans`](api/gu.md#other-constants), [`GX_LoadPosMtxImm`](api/gx.md#gx_loadposmtximm), [`GX_PNMTX0`](api/gx-constants.md#position-normal-matrix-index), [`GX_SetZMode`](api/gx.md#gx_setzmode), [`GX_FALSE`](api/gx-constants.md#other-constants), [`GX_ALWAYS`](api/gx-constants.md#compare-type), [`GX_SetBlendMode`](api/gx.md#gx_setblendmode), [`GX_BM_BLEND`](api/gx-constants.md#blending-type), [`GX_BL_SRCALPHA`](api/gx-constants.md#blending-control), [`GX_BL_INVSRCALPHA`](api/gx-constants.md#blending-control), [`GX_LO_CLEAR`](api/gx-constants.md#logical-operation-type)
 
-The size of the picture in memory differs between video modes. With this projection your numbers stay the same in all of them.
+The size of a framebuffer differs between video modes. With this projection your numbers stay the same in all of them.
 
 ## Draw a rectangle
 
-First say what each corner contains, here a position and a color. Then send exactly that, for each corner:
+A corner of a shape is a [vertex](https://gamecube.guide/porpoise/docs/glossary/#vertex). First say what each vertex contains, here a position and a color. Then send exactly that, for each vertex:
 
 ```c
 static void draw_rectangle(float x, float y, float width, float height, u32 color)
@@ -139,10 +139,10 @@ static void draw_rectangle(float x, float y, float width, float height, u32 colo
 
 Reference: [`GX_ClearVtxDesc`](api/gx.md#gx_clearvtxdesc), [`GX_SetVtxDesc`](api/gx.md#gx_setvtxdesc), [`GX_VA_POS`](api/gx-constants.md#vertex-attribute-array-type), [`GX_DIRECT`](api/gx-constants.md#vertex-data-input-type), [`GX_VA_CLR0`](api/gx-constants.md#vertex-attribute-array-type), [`GX_SetVtxAttrFmt`](api/gx.md#gx_setvtxattrfmt), [`GX_VTXFMT0`](api/gx-constants.md#vertex-format-index), [`GX_POS_XYZ`](api/gx-constants.md#attribute-component-type), [`GX_F32`](api/gx-constants.md#number-of-components-in-an-attribute), [`GX_CLR_RGBA`](api/gx-constants.md#attribute-component-type), [`GX_RGBA8`](api/gx-constants.md#number-of-components-in-an-attribute), [`GX_SetNumChans`](api/gx.md#gx_setnumchans), [`GX_SetNumTexGens`](api/gx.md#gx_setnumtexgens), [`GX_SetNumTevStages`](api/gx.md#gx_setnumtevstages), [`GX_SetTevOrder`](api/gx.md#gx_settevorder), [`GX_TEVSTAGE0`](api/gx-constants.md#tev-stage), [`GX_TEXCOORDNULL`](api/gx-constants.md#texture-coordinate-slot), [`GX_TEXMAP_NULL`](api/gx-constants.md#texture-map-slot), [`GX_COLOR0A0`](api/gx-constants.md#color-channel-id), [`GX_SetTevOp`](api/gx.md#gx_settevop), [`GX_PASSCLR`](api/gx-constants.md#tev-combiner-operation), [`GX_Begin`](api/gx.md#gx_begin), [`GX_QUADS`](api/gx-constants.md#primitive-type), [`GX_Position3f32`](api/gx.md#gx_position3f32), [`GX_Color1u32`](api/gx.md#gx_color1u32), [`GX_End`](api/gx.md#gx_end)
 
-A color is `0xRRGGBBAA`. The last two digits are how solid it is, from `00` to `FF`.
+A color is `0xRRGGBBAA`. The last two digits are its opacity: `00` is transparent, and `FF` is opaque.
 
 > [!WARNING]
-> The chip gets numbers without names. If you send too few corners, or leave out a color, it reads the next data in the wrong place, and the program usually freezes in [`GX_DrawDone`](api/gx.md#gx_drawdone).
+> The chip gets numbers without names. If you send too few vertices, or leave out a color, it reads the next data in the wrong place. The program then usually freezes in [`GX_DrawDone`](api/gx.md#gx_drawdone).
 
 ## Draw an image
 
@@ -203,7 +203,7 @@ To make textures from image files, use `gxtexconv`, which comes with devkitPro's
 
 ## Use the colors of a texture
 
-[`GX_SetTevOp`](api/gx.md#gx_settevop) chooses how the texture and the color of the corners mix:
+[`GX_SetTevOp`](api/gx.md#gx_settevop) chooses how the texture and the color of the vertices mix:
 
 | Value | Result |
 | --- | --- |
@@ -211,12 +211,12 @@ To make textures from image files, use `gxtexconv`, which comes with devkitPro's
 | [`GX_REPLACE`](api/gx-constants.md#tev-combiner-operation) | Only the texture |
 | [`GX_MODULATE`](api/gx-constants.md#tev-combiner-operation) | The texture times the color, to tint or fade an image |
 
-[`GX_MODULATE`](api/gx-constants.md#tev-combiner-operation) needs corners with both, and `GX_SetNumChans(1)`.
+[`GX_MODULATE`](api/gx-constants.md#tev-combiner-operation) needs vertices with both, and `GX_SetNumChans(1)`.
 
 ## If the screen stays black
 
 1. Is `VIDEO_SetBlack(false)` followed by [`VIDEO_Flush`](api/video.md#video_flush)?
 2. Does each frame end with [`GX_CopyDisp`](api/gx.md#gx_copydisp)?
-3. Is `GX_SetNumChans(1)` set when the corners have colors?
+3. Is `GX_SetNumChans(1)` set when the vertices have colors?
 4. Is the texture written with [`DCFlushRange`](api/cache.md#dcflushrange), and aligned to 32 bytes?
 5. Is the position between the near and the far end of the projection?

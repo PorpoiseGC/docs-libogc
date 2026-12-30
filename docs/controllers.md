@@ -6,7 +6,7 @@ Call [`PAD_Init`](api/pad.md#pad_init) once when the program starts, and [`PAD_S
 
 ## React to a button
 
-[`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown) has the buttons that went down since the frame before. [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld) has the buttons that are down now:
+[`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown) has the buttons that went down since the frame before. [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld) has the buttons that are down in this frame:
 
 ```c
 if (PAD_ButtonsDown(0) & PAD_BUTTON_A)
@@ -22,7 +22,7 @@ To keep the buttons in a variable, use a `u32`. libogc returns a `u16`, but libo
 
 ## Move with a stick
 
-[`PAD_StickX`](api/pad.md#pad_stickx) and [`PAD_StickY`](api/pad.md#pad_sticky) return a number from -128 to 127. Right and up are positive. A stick that nobody touches seldom returns exactly 0, so ignore small numbers:
+[`PAD_StickX`](api/pad.md#pad_stickx) and [`PAD_StickY`](api/pad.md#pad_sticky) return a number from -128 to 127. Right and up are positive. A stick that the player does not touch seldom returns exactly 0, so ignore small numbers:
 
 ```c
 #define DEAD_ZONE 15
@@ -124,7 +124,7 @@ An empty port has no buttons down, so you do not have to check it first.
 
 ## Ask for a missing controller
 
-[`PAD_ScanPads`](api/pad.md#pad_scanpads) returns one bit for each port that has a controller. Bit 0 is port 1. Show the message only after half a second, because the bit of a connected controller can be 0 for a frame, and all ports are empty while the program starts:
+[`PAD_ScanPads`](api/pad.md#pad_scanpads) returns one bit for each port that has a controller. Bit 0 is port 1. The bit of a connected controller can be 0 for a frame, and all ports are empty while the program starts. Show the message only after half a second:
 
 ```c
 u32 connected = PAD_ScanPads();
