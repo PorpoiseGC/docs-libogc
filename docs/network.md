@@ -118,6 +118,10 @@ Reference: [`net_recv`](api/network.md#net_recv), [`net_close`](api/network.md#n
 
 The example works for `http` only. libogc has no code for `https`, and most sites need it. Put a small server of your own in between, or add a library for TLS.
 
+## Use a connection in one thread
+
+Call [`net_recv`](api/network.md#net_recv) and [`net_send`](api/network.md#net_send) for a connection from the same thread. Both wait for their answer in one queue, so with two threads, one can take the answer meant for the other. This is the same in libogc2.
+
 ## Use standard sockets
 
 libogc also has the usual names: `socket`, `connect`, `send`, `recv` and `poll`, in `sys/socket.h` and `poll.h`. They return -1 and set `errno`, as on a computer. libogc2 has only the `net_` functions, so use those for a program that should work with both.
