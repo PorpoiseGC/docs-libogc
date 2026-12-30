@@ -8,18 +8,29 @@ sections:
     "Start":
         pages:
             getting-started: "Getting started"
+            troubleshooting: "Troubleshooting"
     "The basics":
         pages:
             main-loop: "The main loop"
             text: "Text"
+            drawing: "Drawing"
             controllers: "Controllers"
+            sound: "Sound"
             saving: "Saving"
     "Go further":
         pages:
+            3d: "3D"
+            files: "Files on an SD card"
+            network: "Network"
+            discs: "Discs"
+            memory: "Memory"
             time: "Time"
             threads: "Threads"
+            debugging: "Debugging"
     "Sample programs":
         pages:
+            sample-ball: "A ball that moves"
+            sample-cube: "A cube that turns"
             sample-counter: "A counter that saves"
             sample-primes: "Count in the background"
     "API reference":

@@ -39,7 +39,7 @@ LWP_JoinThread(thread, NULL);
 
 Reference: [`LWP_JoinThread`](api/lwp.md#lwp_jointhread)
 
-`LWP_JoinThread` waits for the end, and then frees the thread and its stack. Call it for each thread. `volatile` makes the compiler read the flag again each time.
+[`LWP_JoinThread`](api/lwp.md#lwp_jointhread) waits for the end, and then frees the thread and its stack. Call it for each thread. `volatile` makes the compiler read the flag again each time.
 
 ## Choose a priority
 
@@ -76,13 +76,13 @@ LWP_MutexInit(&lock, false);
 Reference: [`LWP_MutexInit`](api/mutex.md#lwp_mutexinit)
 
 - **Lock for a short time.** Copy the data, unlock, and then do the slow work.
-- **Unlock in the thread that locked.** If another thread calls `LWP_MutexUnlock`, the whole program freezes.
-- **Pass `true` to `LWP_MutexInit`** if a function that holds the mutex calls another one that locks it again.
+- **Unlock in the thread that locked.** If another thread calls [`LWP_MutexUnlock`](api/mutex.md#lwp_mutexunlock), the whole program freezes.
+- **Pass `true` to [`LWP_MutexInit`](api/mutex.md#lwp_mutexinit)** if a function that holds the mutex calls another one that locks it again.
 - **Lock two mutexes in the same order everywhere.** Otherwise two threads can wait for each other for ever.
 
 ## Give a thread jobs
 
-A semaphore counts the jobs that wait. `LWP_SemWait` sleeps until there is one:
+A semaphore counts the jobs that wait. [`LWP_SemWait`](api/semaphore.md#lwp_semwait) sleeps until there is one:
 
 ```c
 while (true) {
@@ -96,7 +96,7 @@ while (true) {
 
 Reference: [`LWP_SemWait`](api/semaphore.md#lwp_semwait)
 
-`LWP_SemInit` makes the semaphore, and `LWP_SemPost` adds a job. libogc ignores the last number, which should be the most jobs that can wait. If there must be a limit, compare `asked` with `done` before you add one:
+[`LWP_SemInit`](api/semaphore.md#lwp_seminit) makes the semaphore, and [`LWP_SemPost`](api/semaphore.md#lwp_sempost) adds a job. libogc ignores the last number, which should be the most jobs that can wait. If there must be a limit, compare `asked` with `done` before you add one:
 
 ```c
 LWP_SemInit(&jobs, 0, 100);
@@ -109,7 +109,7 @@ if ((pressed & PAD_BUTTON_A) && LWP_SemPost(jobs) == 0)
 	asked++;
 ```
 
-Reference: [`LWP_SemPost`](api/semaphore.md#lwp_sempost)
+Reference: [`PAD_BUTTON_A`](api/pad.md#other-constants), [`LWP_SemPost`](api/semaphore.md#lwp_sempost)
 
 To end this thread, wake it up after you set the flag:
 
@@ -121,12 +121,12 @@ LWP_JoinThread(thread, NULL);
 
 Reference: [`LWP_SemPost`](api/semaphore.md#lwp_sempost), [`LWP_JoinThread`](api/lwp.md#lwp_jointhread)
 
-To send data with each job, use a [message queue](api/message.md). In libogc `MQ_Send` never waits: when the queue is full, it returns `FALSE` and the message is not sent.
+To send data with each job, use a [message queue](api/message.md). In libogc [`MQ_Send`](api/message.md#mq_send) never waits: when the queue is full, it returns [`FALSE`](api/modplay-defines.md#other-constants) and the message is not sent.
 
 ## Wait with a time limit
 
-Only `LWP_CondTimedWait` gives up after a time. The time is how long to wait, not a time of day. The function returns `ETIMEDOUT` when it runs out. Add `#include <ogc/cond.h>`, because `gccore.h` leaves it out.
+Only [`LWP_CondTimedWait`](api/cond.md#lwp_condtimedwait) gives up after a time. The time is how long to wait, not a time of day. The function returns `ETIMEDOUT` when it runs out. Add [`#include <ogc/cond.h>`](api/cond.md), because [`gccore.h`](api/gccore.md) leaves it out.
 
 ## Work in an interrupt callback
 
-A callback such as the one of `VIDEO_SetPostRetraceCallback` interrupts whichever thread is running. Do not wait, lock a mutex, call `printf` or use files there. Call `LWP_SemPost`, and let a thread do the work.
+A callback such as the one of [`VIDEO_SetPostRetraceCallback`](api/video.md#video_setpostretracecallback) interrupts whichever thread is running. Do not wait, lock a mutex, call `printf` or use files there. Call [`LWP_SemPost`](api/semaphore.md#lwp_sempost), and let a thread do the work.

@@ -54,4 +54,4 @@ int main(void)
 }
 ```
 
-Reference: [`PAD_Init`](api/pad.md#pad_init), [`LWP_CreateThread`](api/lwp.md#lwp_createthread), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`LWP_JoinThread`](api/lwp.md#lwp_jointhread)
+Reference: [`lwp_t`](api/lwp.md#lwp_t), [`PAD_Init`](api/pad.md#pad_init), [`LWP_CreateThread`](api/lwp.md#lwp_createthread), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_START`](api/pad.md#other-constants), [`LWP_JoinThread`](api/lwp.md#lwp_jointhread)

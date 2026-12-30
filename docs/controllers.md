@@ -2,11 +2,11 @@
 
 Read buttons, sticks and triggers, make a controller rumble, and support up to four players. The [controller reference](api/pad.md) lists every function.
 
-Call `PAD_Init` once when the program starts, and `PAD_ScanPads` once in each frame, as in [The main loop](main-loop.md). The number in the calls below is the port. Ports count from 0, so port 1 on the console is 0.
+Call [`PAD_Init`](api/pad.md#pad_init) once when the program starts, and [`PAD_ScanPads`](api/pad.md#pad_scanpads) once in each frame, as in [The main loop](main-loop.md). The number in the calls below is the port. Ports count from 0, so port 1 on the console is 0.
 
 ## React to a button
 
-`PAD_ButtonsDown` has the buttons that went down since the frame before. `PAD_ButtonsHeld` has the buttons that are down now:
+[`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown) has the buttons that went down since the frame before. [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld) has the buttons that are down now:
 
 ```c
 if (PAD_ButtonsDown(0) & PAD_BUTTON_A)
@@ -14,15 +14,15 @@ if (PAD_ButtonsDown(0) & PAD_BUTTON_A)
 shield = PAD_ButtonsHeld(0) & PAD_BUTTON_B;
 ```
 
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld)
+Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_A`](api/pad.md#other-constants), [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld), [`PAD_BUTTON_B`](api/pad.md#other-constants)
 
-The buttons are `PAD_BUTTON_A`, `B`, `X`, `Y` and `START`, and `PAD_TRIGGER_Z`, `L` and `R`. The D-pad is `PAD_BUTTON_UP`, `DOWN`, `LEFT` and `RIGHT`.
+The buttons are [`PAD_BUTTON_A`](api/pad.md#other-constants), `B`, `X`, `Y` and `START`, and [`PAD_TRIGGER_Z`](api/pad.md#other-constants), `L` and `R`. The D-pad is [`PAD_BUTTON_UP`](api/pad.md#other-constants), `DOWN`, `LEFT` and `RIGHT`.
 
 To keep the buttons in a variable, use a `u32`. libogc returns a `u16`, but libogc2 has more buttons, so the same code then works with both.
 
 ## Move with a stick
 
-`PAD_StickX` and `PAD_StickY` return a number from -128 to 127. Right and up are positive. A stick that nobody touches seldom returns exactly 0, so ignore small numbers:
+[`PAD_StickX`](api/pad.md#pad_stickx) and [`PAD_StickY`](api/pad.md#pad_sticky) return a number from -128 to 127. Right and up are positive. A stick that nobody touches seldom returns exactly 0, so ignore small numbers:
 
 ```c
 #define DEAD_ZONE 15
@@ -42,11 +42,11 @@ y -= without_drift(PAD_StickY(0)) / 16;
 
 Reference: [`PAD_StickX`](api/pad.md#pad_stickx), [`PAD_StickY`](api/pad.md#pad_sticky)
 
-`PAD_SubStickX` and `PAD_SubStickY` do the same for the yellow C-stick.
+[`PAD_SubStickX`](api/pad.md#pad_substickx) and [`PAD_SubStickY`](api/pad.md#pad_substicky) do the same for the yellow C-stick.
 
 ## Read a trigger
 
-A trigger has two parts. `PAD_TriggerL` and `PAD_TriggerR` return how far it is pulled, from 0 to 255. `PAD_TRIGGER_L` and `PAD_TRIGGER_R` are the clicks at the end:
+A trigger has two parts. [`PAD_TriggerL`](api/pad.md#pad_triggerl) and [`PAD_TriggerR`](api/pad.md#pad_triggerr) return how far it is pulled, from 0 to 255. [`PAD_TRIGGER_L`](api/pad.md#other-constants) and [`PAD_TRIGGER_R`](api/pad.md#other-constants) are the clicks at the end:
 
 ```c
 int speed = PAD_TriggerR(0) / 32;
@@ -54,7 +54,7 @@ if (PAD_ButtonsDown(0) & PAD_TRIGGER_R)
 	printf("\x1b[9;0H  The right trigger is all the way in\n");
 ```
 
-Reference: [`PAD_TriggerR`](api/pad.md#pad_triggerr), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
+Reference: [`PAD_TriggerR`](api/pad.md#pad_triggerr), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_TRIGGER_R`](api/pad.md#other-constants)
 
 ## Move through a menu
 
@@ -77,7 +77,7 @@ static int direction(void)
 }
 ```
 
-Reference: [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld), [`PAD_StickY`](api/pad.md#pad_sticky)
+Reference: [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld), [`PAD_StickY`](api/pad.md#pad_sticky), [`PAD_BUTTON_UP`](api/pad.md#other-constants), [`PAD_BUTTON_DOWN`](api/pad.md#other-constants)
 
 Then compare it with the direction in the frame before:
 
@@ -101,11 +101,11 @@ if (PAD_ButtonsDown(0) & PAD_BUTTON_A) {
 }
 ```
 
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ControlMotor`](api/pad.md#pad_controlmotor)
+Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_A`](api/pad.md#other-constants), [`PAD_ControlMotor`](api/pad.md#pad_controlmotor), [`PAD_MOTOR_RUMBLE`](api/pad.md#other-constants), [`PAD_MOTOR_STOP`](api/pad.md#other-constants)
 
 A motor needs time to start, so players may not feel less than 12 frames. Also stop the motor when the game pauses and before the program ends.
 
-`PAD_ControlMotor` does nothing for a WaveBird, which has no motor, and nothing for an empty port.
+[`PAD_ControlMotor`](api/pad.md#pad_controlmotor) does nothing for a WaveBird, which has no motor, and nothing for an empty port.
 
 ## Support more players
 
@@ -118,13 +118,13 @@ for (int port = 0; port < PAD_CHANMAX; port++) {
 }
 ```
 
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
+Reference: [`PAD_CHANMAX`](api/pad.md#other-constants), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_A`](api/pad.md#other-constants)
 
 An empty port has no buttons down, so you do not have to check it first.
 
 ## Ask for a missing controller
 
-`PAD_ScanPads` returns one bit for each port that has a controller. Bit 0 is port 1. Show the message only after half a second, because the bit of a connected controller can be 0 for a frame, and all ports are empty while the program starts:
+[`PAD_ScanPads`](api/pad.md#pad_scanpads) returns one bit for each port that has a controller. Bit 0 is port 1. Show the message only after half a second, because the bit of a connected controller can be 0 for a frame, and all ports are empty while the program starts:
 
 ```c
 u32 connected = PAD_ScanPads();
@@ -139,12 +139,12 @@ Reference: [`PAD_ScanPads`](api/pad.md#pad_scanpads)
 
 ## If a press gets lost
 
-- **`PAD_ScanPads` runs twice in a frame.** The second call clears `PAD_ButtonsDown`. Call it in one place only.
+- **[`PAD_ScanPads`](api/pad.md#pad_scanpads) runs twice in a frame.** The second call clears [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown). Call it in one place only.
 - **The program waits for something else,** such as a memory card. A press that begins and ends in that time is not seen. Do slow work in [a thread](threads.md).
 
 ## If a press counts twice
 
-When a controller has no new data, `PAD_ButtonsDown` keeps its answer from the scan before. Where that matters, keep `PAD_ButtonsHeld` from the frame before, and compare it with the new one.
+When a controller has no new data, [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown) keeps its answer from the scan before. Where that matters, keep [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld) from the frame before, and compare it with the new one.
 
 ## If a stick pulls to one side
 

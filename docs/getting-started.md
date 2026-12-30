@@ -54,7 +54,7 @@ static void start_screen(void)
 }
 ```
 
-Reference: [`VIDEO_Init`](api/video.md#video_init), [`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode), [`MEM_K0_TO_K1`](api/system.md#mem_k0_to_k1), [`SYS_AllocateFramebuffer`](api/system.md#sys_allocateframebuffer), [`VIDEO_ClearFrameBuffer`](api/video.md#video_clearframebuffer), [`CON_Init`](api/console.md#con_init), [`VIDEO_Configure`](api/video.md#video_configure), [`VIDEO_SetNextFramebuffer`](api/video.md#video_setnextframebuffer), [`VIDEO_SetBlack`](api/video.md#video_setblack), [`VIDEO_Flush`](api/video.md#video_flush), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync)
+Reference: [`VIDEO_Init`](api/video.md#video_init), [`GXRModeObj`](api/gx_struct.md#gxrmodeobj), [`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode), [`MEM_K0_TO_K1`](api/system.md#mem_k0_to_k1), [`SYS_AllocateFramebuffer`](api/system.md#sys_allocateframebuffer), [`VIDEO_ClearFrameBuffer`](api/video.md#video_clearframebuffer), [`COLOR_BLACK`](api/color.md#other-constants), [`CON_Init`](api/console.md#con_init), [`VI_DISPLAY_PIX_SZ`](api/video_types.md#list-of-defines-used-for-the-video-subsystem), [`VIDEO_Configure`](api/video.md#video_configure), [`VIDEO_SetNextFramebuffer`](api/video.md#video_setnextframebuffer), [`VIDEO_SetBlack`](api/video.md#video_setblack), [`VIDEO_Flush`](api/video.md#video_flush), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync)
 
 Save the program itself as `main.c`:
 
@@ -77,7 +77,7 @@ int main(void)
 }
 ```
 
-Reference: [`PAD_Init`](api/pad.md#pad_init), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
+Reference: [`PAD_Init`](api/pad.md#pad_init), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_START`](api/pad.md#other-constants)
 
 Then build it:
 
@@ -104,6 +104,7 @@ Open `program.dol` in [Dolphin](https://dolphin-emu.org/), or [start it on your 
 
 ## Next
 
-- [The main loop](main-loop.md), [Controllers](controllers.md) and [Saving](saving.md) are what most programs need first.
-- [A counter that saves](sample-counter.md) is a whole program to copy.
-- [How a game is put together](https://gamecube.guide/handbook/making/structure/) in the Handbook explains timing and memory.
+- [The main loop](main-loop.md), [Drawing](drawing.md) and [Controllers](controllers.md) are what most games need first.
+- [A ball that moves](sample-ball.md) is a whole program to copy.
+- [Troubleshooting](troubleshooting.md) helps when something does not build or run.
+- [How a game is put together](https://gamecube.guide/handbook/making/structure/) in the Handbook explains how to organize a larger program.

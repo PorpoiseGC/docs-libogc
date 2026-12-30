@@ -6,7 +6,7 @@ Most examples are parts of one program, [A counter that saves](sample-counter.md
 
 ## Name the game
 
-Call `CARD_Init` once, with a game code of four characters and a maker code of two. A program finds only its own files, which have the same codes:
+Call [`CARD_Init`](api/card.md#card_init) once, with a game code of four characters and a maker code of two. A program finds only its own files, which have the same codes:
 
 ```c
 CARD_Init("DEMO", "00");
@@ -31,7 +31,7 @@ If you may change the data later, add a version number. A file cannot grow, so l
 
 ## Open the card
 
-Open the card before each use, and close it after. The player can then change the card in between. `CARD_ProbeEx` returns `CARD_ERROR_BUSY` until the card is ready:
+Open the card before each use, and close it after. The player can then change the card in between. [`CARD_ProbeEx`](api/card.md#card_probeex) returns [`CARD_ERROR_BUSY`](api/card.md#memory-card-error-codes) until the card is ready:
 
 ```c
 static s32 mount_card(void)
@@ -61,7 +61,7 @@ static void unmount_card(void)
 }
 ```
 
-Reference: [`CARD_ProbeEx`](api/card.md#card_probeex), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`CARD_Mount`](api/card.md#card_mount), [`CARD_Unmount`](api/card.md#card_unmount)
+Reference: [`CARD_ProbeEx`](api/card.md#card_probeex), [`CARD_ERROR_BUSY`](api/card.md#memory-card-error-codes), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`CARD_ERROR_FATAL_ERROR`](api/card.md#memory-card-error-codes), [`CARD_Mount`](api/card.md#card_mount), [`CARD_Unmount`](api/card.md#card_unmount)
 
 The hardware writes into `work` and `buffer` directly, so both are aligned to 32 bytes:
 
@@ -72,7 +72,7 @@ static u8 *buffer; // the whole file
 static u32 size;   // its length in bytes, a multiple of the card's sector size
 ```
 
-Reference: [`ATTRIBUTE_ALIGN`](api/machine-processor.md#attribute_align)
+Reference: [`CARD_WORKAREA_SIZE`](api/card.md#other-constants), [`ATTRIBUTE_ALIGN`](api/machine-processor.md#attribute_align)
 
 ## Load
 
@@ -96,13 +96,13 @@ static s32 load_file(void)
 }
 ```
 
-Reference: [`CARD_Open`](api/card.md#card_open), [`CARD_Read`](api/card.md#card_read), [`CARD_Close`](api/card.md#card_close)
+Reference: [`card_file`](api/card.md#card_file), [`CARD_Open`](api/card.md#card_open), [`CARD_Read`](api/card.md#card_read), [`CARD_Close`](api/card.md#card_close)
 
-`CARD_Read` reads a multiple of 512 bytes. It returns `CARD_ERROR_FATAL_ERROR` for another length.
+[`CARD_Read`](api/card.md#card_read) reads a multiple of 512 bytes. It returns [`CARD_ERROR_FATAL_ERROR`](api/card.md#memory-card-error-codes) for another length.
 
 ## Save
 
-Make the file if it is not there, and then write it. `CARD_Write` writes whole sectors only:
+Make the file if it is not there, and then write it. [`CARD_Write`](api/card.md#card_write) writes whole sectors only:
 
 ```c
 static s32 save_file(void)
@@ -129,9 +129,9 @@ static s32 save_file(void)
 }
 ```
 
-Reference: [`CARD_Open`](api/card.md#card_open), [`CARD_Create`](api/card.md#card_create), [`CARD_Write`](api/card.md#card_write), [`CARD_Close`](api/card.md#card_close)
+Reference: [`card_file`](api/card.md#card_file), [`CARD_Open`](api/card.md#card_open), [`CARD_ERROR_NOFILE`](api/card.md#memory-card-error-codes), [`CARD_Create`](api/card.md#card_create), [`CARD_Write`](api/card.md#card_write), [`CARD_Close`](api/card.md#card_close)
 
-Show "Do not remove the card" while you save. The program stands still until the card is done. To go on drawing, save in [a thread](threads.md) with a lower priority. Use the card from one thread at a time, because a second call returns `CARD_ERROR_BUSY`.
+Show "Do not remove the card" while you save. The program stands still until the card is done. To go on drawing, save in [a thread](threads.md) with a lower priority. Use the card from one thread at a time, because a second call returns [`CARD_ERROR_BUSY`](api/card.md#memory-card-error-codes).
 
 ## Show a title and an icon
 
@@ -154,9 +154,9 @@ static s32 describe_file(card_file *file)
 }
 ```
 
-Reference: [`CARD_GetStatus`](api/card.md#card_getstatus), [`CARD_SetStatus`](api/card.md#card_setstatus)
+Reference: [`card_file`](api/card.md#card_file), [`card_stat`](api/card.md#card_stat), [`CARD_GetStatus`](api/card.md#card_getstatus), [`CARD_ICON_RGB`](api/card.md#other-constants), [`CARD_SPEED_SLOW`](api/card.md#other-constants), [`CARD_BANNER_NONE`](api/card.md#other-constants), [`CARD_SetStatus`](api/card.md#card_setstatus)
 
-The icon has 32×32 pixels in the format RGB5A3, stored in [tiles](https://gamecube.guide/handbook/hardware/textures/). Set `icon_speed` as above, because an icon with speed 0 does not show. Do not use the macro `CARD_SetIconSpeed`: it calculates the speed from the wrong field.
+The icon has 32×32 pixels in the format RGB5A3, stored in [tiles](https://gamecube.guide/handbook/hardware/textures/). Set `icon_speed` as above, because an icon with speed 0 does not show. Do not use the macro [`CARD_SetIconSpeed`](api/card.md#card_seticonspeed): it calculates the speed from the wrong field.
 
 ## When the card is missing or full
 
@@ -164,17 +164,17 @@ Every function returns a number below 0 when it fails. Tell the player what to d
 
 | Error | Tell the player |
 | --- | --- |
-| `CARD_ERROR_NOFILE` | Nothing. There is no save yet |
-| `CARD_ERROR_NOCARD` | There is no memory card in the slot |
-| `CARD_ERROR_WRONGDEVICE` | The slot holds something else, such as an SD card adapter |
-| `CARD_ERROR_INSSPACE` | The card is full, and how many blocks the game needs |
-| `CARD_ERROR_BROKEN` | The card is damaged. Never format it without asking |
+| [`CARD_ERROR_NOFILE`](api/card.md#memory-card-error-codes) | Nothing. There is no save yet |
+| [`CARD_ERROR_NOCARD`](api/card.md#memory-card-error-codes) | There is no memory card in the slot |
+| [`CARD_ERROR_WRONGDEVICE`](api/card.md#memory-card-error-codes) | The slot holds something else, such as an SD card adapter |
+| [`CARD_ERROR_INSSPACE`](api/card.md#memory-card-error-codes) | The card is full, and how many blocks the game needs |
+| [`CARD_ERROR_BROKEN`](api/card.md#memory-card-error-codes) | The card is damaged. Never format it without asking |
 
 Always let the player go on without saving.
 
 ## When the power fails
 
-If the power goes off during `CARD_Write`, the file can be ruined. For a game that people play for hours, [keep two copies](https://gamecube.guide/handbook/hardware/memory-cards/#being-careful-with-saves) and write them in turn.
+If the power goes off during [`CARD_Write`](api/card.md#card_write), the file can be ruined. For a game that people play for hours, [keep two copies](https://gamecube.guide/handbook/hardware/memory-cards/#being-careful-with-saves) and write them in turn.
 
 ## Delete a file
 
@@ -188,7 +188,7 @@ Reference: [`CARD_Delete`](api/card.md#card_delete)
 
 ## List the files on a card
 
-`CARD_FindFirst` and `CARD_FindNext` go through the files. With `true` they find the files of every game:
+[`CARD_FindFirst`](api/card.md#card_findfirst) and [`CARD_FindNext`](api/card.md#card_findnext) go through the files. With `true` they find the files of every game:
 
 ```c
 result = CARD_FindFirst(CARD_SLOTA, &entry, true);
@@ -200,6 +200,6 @@ if (CARD_GetFreeBlocks(CARD_SLOTA, &free_blocks) >= 0)
 	printf("\n  %d blocks are free\n", free_blocks);
 ```
 
-Reference: [`CARD_FindFirst`](api/card.md#card_findfirst), [`CARD_FindNext`](api/card.md#card_findnext), [`CARD_GetFreeBlocks`](api/card.md#card_getfreeblocks)
+Reference: [`CARD_FindFirst`](api/card.md#card_findfirst), [`CARD_SLOTA`](api/card.md#memory-card-slots), [`CARD_FindNext`](api/card.md#card_findnext), [`CARD_GetFreeBlocks`](api/card.md#card_getfreeblocks)
 
-A name of 32 characters has no zero at its end, so print names with `%.32s`. At the end of the list, `CARD_FindNext` returns `CARD_ERROR_NOFILE`.
+A name of 32 characters has no zero at its end, so print names with `%.32s`. At the end of the list, [`CARD_FindNext`](api/card.md#card_findnext) returns [`CARD_ERROR_NOFILE`](api/card.md#memory-card-error-codes).

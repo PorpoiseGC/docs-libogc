@@ -152,19 +152,30 @@
   },
   "guides": {
     "Start": [
-      "getting-started"
+      "getting-started",
+      "troubleshooting"
     ],
     "The basics": [
       "main-loop",
       "text",
+      "drawing",
       "controllers",
+      "sound",
       "saving"
     ],
     "Go further": [
+      "3d",
+      "files",
+      "network",
+      "discs",
+      "memory",
       "time",
-      "threads"
+      "threads",
+      "debugging"
     ],
     "Sample programs": [
+      "sample-ball",
+      "sample-cube",
       "sample-counter",
       "sample-primes"
     ]

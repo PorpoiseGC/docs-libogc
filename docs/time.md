@@ -2,7 +2,7 @@
 
 Measure how long something takes, do something every second, and read the date. The [time reference](api/lwp_watchdog.md) lists every function.
 
-`gccore.h` leaves these functions out, so add this line:
+[`gccore.h`](api/gccore.md) leaves these functions out, so add this line:
 
 ```c
 #include <ogc/lwp_watchdog.h>
@@ -10,7 +10,7 @@ Measure how long something takes, do something every second, and read the date. 
 
 ## Measure how long something takes
 
-`gettime` returns a number that grows by 40.5 million in each second. Subtract two of them, and convert the result:
+[`gettime`](api/lwp_watchdog.md#gettime) returns a number that grows by 40.5 million in each second. Subtract two of them, and convert the result:
 
 ```c
 u64 start = gettime();
@@ -20,7 +20,7 @@ u32 ms = ticks_to_millisecs(gettime() - start);
 
 Reference: [`gettime`](api/lwp_watchdog.md#gettime), [`ticks_to_millisecs`](api/lwp_watchdog.md#ticks_to_millisecs)
 
-`ticks_to_microsecs` and `ticks_to_secs` do the same for other units.
+[`ticks_to_microsecs`](api/lwp_watchdog.md#ticks_to_microsecs) and [`ticks_to_secs`](api/lwp_watchdog.md#ticks_to_secs) do the same for other units.
 
 ## Do something every second
 

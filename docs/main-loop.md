@@ -4,7 +4,7 @@ Do the work of each frame at the right time, keep the same speed on every TV, an
 
 ## Write the loop
 
-A program starts the video and the controllers once, and then repeats the same steps for each frame:
+A program starts the video and the controllers once, and then repeats the same steps for each frame. With [GX](drawing.md#draw-in-each-frame), `show_frame` waits in place of [`VIDEO_WaitVSync`](api/video.md#video_waitvsync):
 
 ```c
 while (SYS_MainLoop()) {
@@ -18,10 +18,10 @@ while (SYS_MainLoop()) {
 }
 ```
 
-Reference: [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
+Reference: [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_BUTTON_START`](api/pad.md#other-constants)
 
-- `SYS_MainLoop` returns `false` after the player presses Reset. The loop then ends.
-- `VIDEO_WaitVSync` waits until the TV starts the next frame. Other [threads](threads.md) run in that time.
+- [`SYS_MainLoop`](api/system.md#sys_mainloop) returns `false` after the player presses Reset. The loop then ends.
+- [`VIDEO_WaitVSync`](api/video.md#video_waitvsync) waits until the TV starts the next frame. Other [threads](threads.md) run in that time.
 - `update` and `draw` are functions of your own. Move things in one, and show them in the other.
 
 [Getting started](getting-started.md#build-a-program) has a whole program around this loop.
@@ -35,13 +35,13 @@ GXRModeObj *mode = VIDEO_GetPreferredMode(NULL);
 int frames_per_second = mode->viTVMode >> 2 == VI_PAL ? 50 : 60;
 ```
 
-Reference: [`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode)
+Reference: [`GXRModeObj`](api/gx_struct.md#gxrmodeobj), [`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode), [`VI_PAL`](api/video_types.md#video-standard-types)
 
 Use the number for speeds and waiting times. To measure real time, see [Time](time.md).
 
 ## If the game is too slow
 
-When the work of a frame takes longer than one frame, `VIDEO_WaitVSync` waits for the frame after that. A game of 60 frames in a second then drops to 30 at once. [Performance](https://gamecube.guide/handbook/making/performance/) in the Handbook shows how to find what is slow.
+When the work of a frame takes longer than one frame, [`VIDEO_WaitVSync`](api/video.md#video_waitvsync) waits for the frame after that. A game of 60 frames in a second then drops to 30 at once. [Performance](https://gamecube.guide/handbook/making/performance/) in the Handbook shows how to find what is slow.
 
 ## Leave the program
 

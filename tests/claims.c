@@ -37,6 +37,15 @@ static void timed(void)
 static mutex_t held; static volatile bool unlocked;
 static void *unlocker(void *unused) { LWP_MutexUnlock(held); unlocked = true; return NULL; }
 
+static void *sleeper(void *queue) { LWP_ThreadSleep(*(lwpq_t *)queue); return NULL; }
+static void many(void)
+{
+	lwp_t threads[60]; int n = 0; lwpq_t queue; LWP_InitQueue(&queue);
+	while (n < 60 && LWP_CreateThread(&threads[n], sleeper, &queue, NULL, 0, 50) == 0) n++;
+	usleep(50 * 1000); printf("  threads %d\n", n + 1);
+	LWP_ThreadBroadcast(queue); for (int i = 0; i < n; i++) LWP_JoinThread(threads[i], NULL);
+}
+
 int main(void)
 {
 	start_screen();
@@ -47,7 +56,7 @@ int main(void)
 
 	mqbox_t queue; MQ_Init(&queue, 1); MQ_Send(queue, (mqmsg_t)1, MQ_MSG_BLOCK);
 	printf("  full queue: %s\n", MQ_Send(queue, (mqmsg_t)2, MQ_MSG_BLOCK) ? "sent" : "not sent");
-	timed(); cards();
+	many(); timed(); cards();
 
 	lwp_t thread; LWP_MutexInit(&held, false); LWP_MutexLock(held);
 	printf("  wrong thread unlocks: ");

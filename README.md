@@ -7,9 +7,10 @@ These docs describe **[libogc v3.2.1](https://github.com/devkitPro/libogc/tree/9
 These are not the official docs. The libogc project does not maintain them.
 
 - [Getting started](docs/getting-started.md): get the library and build a program.
-- **The basics:** [the main loop](docs/main-loop.md), [text](docs/text.md), [controllers](docs/controllers.md) and [saving](docs/saving.md).
-- **Go further:** [time](docs/time.md) and [threads](docs/threads.md).
-- **Sample programs:** [a counter that saves](docs/sample-counter.md) and [count in the background](docs/sample-primes.md).
+- [Troubleshooting](docs/troubleshooting.md): what to do when it does not build or run.
+- **The basics:** [the main loop](docs/main-loop.md), [text](docs/text.md), [drawing](docs/drawing.md), [controllers](docs/controllers.md), [sound](docs/sound.md) and [saving](docs/saving.md).
+- **Go further:** [3D](docs/3d.md), [files on an SD card](docs/files.md), [network](docs/network.md), [discs](docs/discs.md), [memory](docs/memory.md), [time](docs/time.md), [threads](docs/threads.md) and [debugging](docs/debugging.md).
+- **Sample programs:** [a ball that moves](docs/sample-ball.md), [a cube that turns](docs/sample-cube.md), [a counter that saves](docs/sample-counter.md) and [count in the background](docs/sample-primes.md).
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 
 ## Regenerate
