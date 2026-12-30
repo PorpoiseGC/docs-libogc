@@ -1,0 +1,140 @@
+# Made by tools/generate.mjs. The order of the pages on gamecube.guide.
+rootPage: index
+files:
+    index: README.md
+    api: docs/api/README.md
+headings: { index: "libogc docs" }
+sections:
+    "API reference":
+        pages:
+            api: "All headers"
+    "Graphics and video":
+        folded: true
+        pages:
+            api/gx: "ogc/gx.h"
+            api/gx-constants: "ogc/gx.h: constants"
+            api/gx_struct: "ogc/gx_struct.h"
+            api/gu: "ogc/gu.h"
+            api/video: "ogc/video.h"
+            api/video_types: "ogc/video_types.h"
+            api/color: "ogc/color.h"
+            api/texconv: "ogc/texconv.h"
+            api/tpl: "ogc/tpl.h"
+    "Controllers and serial ports":
+        folded: true
+        pages:
+            api/pad: "ogc/pad.h"
+            api/si: "ogc/si.h"
+    "Sound":
+        folded: true
+        pages:
+            api/audio: "ogc/audio.h"
+            api/dsp: "ogc/dsp.h"
+            api/asndlib: "asndlib.h"
+            api/aesndlib: "aesndlib.h"
+            api/mp3player: "mp3player.h"
+            api/gcmodplay: "gcmodplay.h"
+            api/mad: "mad.h"
+            api/samplerate: "samplerate.h"
+    "Discs, cards and storage":
+        folded: true
+        pages:
+            api/dvd: "ogc/dvd.h"
+            api/card: "ogc/card.h"
+            api/exi: "ogc/exi.h"
+            api/disc_io: "ogc/disc_io.h"
+            api/aram: "ogc/aram.h"
+            api/arqueue: "ogc/arqueue.h"
+            api/arqmgr: "ogc/arqmgr.h"
+            api/sdcard-gcsd: "sdcard/gcsd.h"
+            api/sdcard-card_cmn: "sdcard/card_cmn.h"
+            api/sdcard-card_io: "sdcard/card_io.h"
+            api/iso9660: "iso9660.h"
+            api/usbgecko: "ogc/usbgecko.h"
+    "Network":
+        folded: true
+        pages:
+            api/network: "network.h"
+            api/smb: "smb.h"
+    "Threads and time":
+        folded: true
+        pages:
+            api/lwp: "ogc/lwp.h"
+            api/mutex: "ogc/mutex.h"
+            api/cond: "ogc/cond.h"
+            api/semaphore: "ogc/semaphore.h"
+            api/message: "ogc/message.h"
+            api/lwp_watchdog: "ogc/lwp_watchdog.h"
+    "System":
+        folded: true
+        pages:
+            api/gccore: "gccore.h"
+            api/ogcsys: "ogcsys.h"
+            api/gctypes: "gctypes.h"
+            api/gcbool: "gcbool.h"
+            api/gcutil: "gcutil.h"
+            api/system: "ogc/system.h"
+            api/cache: "ogc/cache.h"
+            api/irq: "ogc/irq.h"
+            api/cast: "ogc/cast.h"
+            api/machine-processor: "ogc/machine/processor.h"
+            api/machine-asm: "ogc/machine/asm.h"
+            api/debug: "debug.h"
+            api/sys-mkdev: "sys/mkdev.h"
+            api/console: "ogc/console.h"
+    "Tuxedo, the thread system":
+        folded: true
+        pages:
+            api/tuxedo-thread: "tuxedo/thread.h"
+            api/tuxedo-sync: "tuxedo/sync.h"
+            api/tuxedo-mailbox: "tuxedo/mailbox.h"
+            api/tuxedo-tick: "tuxedo/tick.h"
+            api/tuxedo-interrupt: "tuxedo/interrupt.h"
+            api/tuxedo-mm: "tuxedo/mm.h"
+            api/tuxedo-mm_env: "tuxedo/mm_env.h"
+            api/tuxedo-env: "tuxedo/env.h"
+            api/tuxedo-types: "tuxedo/types.h"
+            api/tuxedo-ppc-bit: "tuxedo/ppc/bit.h"
+            api/tuxedo-ppc-cache: "tuxedo/ppc/cache.h"
+            api/tuxedo-ppc-clock: "tuxedo/ppc/clock.h"
+            api/tuxedo-ppc-context: "tuxedo/ppc/context.h"
+            api/tuxedo-ppc-exception: "tuxedo/ppc/exception.h"
+            api/tuxedo-ppc-intrinsics: "tuxedo/ppc/intrinsics.h"
+            api/tuxedo-ppc-spr: "tuxedo/ppc/spr.h"
+    "Wii":
+        folded: true
+        pages:
+            api/ipc: "ogc/ipc.h"
+            api/ios: "ogc/ios.h"
+            api/es: "ogc/es.h"
+            api/isfs: "ogc/isfs.h"
+            api/stm: "ogc/stm.h"
+            api/conf: "ogc/conf.h"
+            api/usb: "ogc/usb.h"
+            api/usbstorage: "ogc/usbstorage.h"
+            api/usbmouse: "ogc/usbmouse.h"
+            api/wiilaunch: "ogc/wiilaunch.h"
+            api/di-di: "di/di.h"
+            api/sdcard-wiisd_io: "sdcard/wiisd_io.h"
+            api/wiiuse-wpad: "wiiuse/wpad.h"
+            api/wiiuse-wiiuse: "wiiuse/wiiuse.h"
+            api/bte-bte: "bte/bte.h"
+            api/bte-bd_addr: "bte/bd_addr.h"
+            api/wiikeyboard-keyboard: "wiikeyboard/keyboard.h"
+            api/wiikeyboard-usbkeyboard: "wiikeyboard/usbkeyboard.h"
+            api/wiikeyboard-wsksymdef: "wiikeyboard/wsksymdef.h"
+            api/aes: "ogc/aes.h"
+            api/sha: "ogc/sha.h"
+            api/wd: "ogc/wd.h"
+            api/if_config: "ogc/if_config.h"
+    "Internals":
+        folded: true
+        pages:
+            api/lwp_heap: "ogc/lwp_heap.h"
+            api/lwp_queue: "ogc/lwp_queue.h"
+            api/lwp_wkspace: "ogc/lwp_wkspace.h"
+            api/modplay-defines: "modplay/defines.h"
+            api/modplay-freqtab: "modplay/freqtab.h"
+            api/modplay-mixer: "modplay/mixer.h"
+            api/modplay-modplay: "modplay/modplay.h"
+            api/modplay-semitonetab: "modplay/semitonetab.h"
