@@ -8,6 +8,11 @@ sections:
     "Start":
         pages:
             getting-started: "Getting started"
+    "Do one task":
+        pages:
+            controllers: "Read controllers"
+            memory-cards: "Save on a memory card"
+            threads: "Run threads"
     "API reference":
         side: API
         pages:

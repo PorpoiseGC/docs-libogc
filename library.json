@@ -150,7 +150,15 @@
       "modplay/semitonetab.h"
     ]
   },
-  "guides": [
-    "getting-started"
-  ]
+  "guides": {
+    "Start": [
+      "getting-started"
+    ],
+    "Do one task": [
+      "controllers",
+      "memory-cards",
+      "threads"
+    ]
+  },
+  "image": "devkitpro/devkitppc:latest"
 }
