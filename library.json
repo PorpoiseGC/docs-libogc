@@ -150,6 +150,7 @@
       "modplay/semitonetab.h"
     ]
   },
+  "releases": { "by": "tag" },
   "guides": {
     "Start": [
       "getting-started",

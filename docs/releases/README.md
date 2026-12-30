@@ -1,0 +1,167 @@
+<!-- Made by tools/releases.mjs from https://github.com/devkitPro/libogc/releases . Do not edit. -->
+
+# libogc releases
+
+Every version of libogc, the newest first. These docs describe v3.2.1.
+
+The words come from [the releases on GitHub](https://github.com/devkitPro/libogc/releases). A version without notes shows its commits.
+
+## Version 3
+
+- [v3.2.1](v3.2.1.md) **These docs**<br>15 October 2026
+  - 2 changes
+  - 1 fix
+- [v3.2.0](v3.2.0.md)<br>10 October 2026
+  - 2 additions
+  - 4 changes
+  - 5 fixes
+  - 1 removal
+  - 6 tuxedo changes
+- [v3.1.0](v3.1.0.md)<br>2 May 2026
+  - 2 changes
+  - 3 fixes
+- [v3.0.4](v3.0.4.md)<br>23 February 2026
+  - 1 addition
+  - 3 fixes
+- [v3.0.3](v3.0.3.md)<br>1 February 2026
+  - 1 addition
+- [v3.0.2](v3.0.2.md)<br>29 January 2026
+  - 1 addition
+  - 2 changes
+  - 1 fix
+  - 1 removal
+- [v3.0.1](v3.0.1.md)<br>26 January 2026
+  - 1 change
+  - 1 fix
+- [v3.0.0](v3.0.0.md)<br>25 January 2026
+  - 2 additions
+  - 2 changes
+
+## Version 2
+
+- [v2.14.1](v2.14.1.md)<br>17 January 2026
+  - 1 fix
+- [v2.14.0](v2.14.0.md)<br>9 January 2026
+  - 1 addition
+  - 3 changes
+  - 3 fixes
+- [v2.13.0](v2.13.0.md)<br>4 September 2025
+  - 3 additions
+  - 3 changes
+  - 6 fixes
+  - 1 removal
+- [v2.12.2](v2.12.2.md)<br>6 July 2025
+  - 2 changes
+  - 2 fixes
+- [v2.12.1](v2.12.1.md)<br>20 June 2025
+  - 1 fix
+- [v2.12.0](v2.12.0.md)<br>20 June 2025
+  - 1 addition
+  - 4 changes
+  - 1 fix
+  - 1 removal
+- [v2.11.0](v2.11.0.md)<br>25 May 2025
+  - 4 additions
+  - 4 changes
+  - 3 fixes
+  - 1 removal
+- [v2.10.0](v2.10.0.md)<br>22 December 2024
+  - 1 addition
+  - 1 change
+  - 1 removal
+- [v2.9.0](v2.9.0.md)<br>4 October 2024
+  - 2 changes
+- [v2.8.0](v2.8.0.md)<br>23 June 2024
+  - 1 addition
+  - 1 fix
+- [v2.7.0](v2.7.0.md)<br>13 May 2024
+  - 2 additions
+  - 1 change
+- [v2.6.0](v2.6.0.md)<br>22 March 2024
+  - 1 addition
+  - 2 changes
+  - 3 fixes
+- [v2.5.0](v2.5.0.md)<br>30 December 2023
+  - 1 addition
+  - 1 change
+  - 4 fixes
+- [v2.4.1](v2.4.1.md)<br>29 May 2023
+  - 2 additions
+  - 1 change
+- [v2.4.0](v2.4.0.md)<br>16 April 2023
+  - 6 additions
+  - 9 fixes
+- [v2.3.1](v2.3.1.md)<br>2 July 2021
+  - 1 change
+- [v2.3.0](v2.3.0.md)<br>17 June 2021
+  - 1 fix
+- [v2.2.1](v2.2.1.md)<br>25 May 2021
+  - 1 fix
+  - 1 removal
+- [v2.2.0](v2.2.0.md)<br>11 May 2021
+  - 3 changes
+  - 2 fixes
+- [v2.1.0](v2.1.0.md)<br>14 June 2020
+  - 4 additions
+  - 7 changes
+  - 3 fixes
+  - 1 removal
+- [v2.0.0](v2.0.0.md)<br>8 June 2020
+  - 2 additions
+  - 1 change
+  - 2 fixes
+
+## Version 1
+
+- [v1.8.24](v1.8.24.md)<br>19 April 2020
+  - 1 change
+  - 10 fixes
+- [v1.8.23](v1.8.23.md)<br>19 April 2020
+  - 2 changes
+- [v1.8.22](v1.8.22.md)<br>26 March 2019
+  - 1 addition
+  - 1 change
+  - 1 fix
+- [v1.8.21](v1.8.21.md)<br>14 November 2018
+  - 2 changes
+  - 4 fixes
+- [v1.8.20](v1.8.20.md)<br>27 May 2018
+  - 1 addition
+  - 5 changes
+  - 3 fixes
+- [v1.8.19](v1.8.19.md)<br>16 May 2018
+  - 1 fix
+- [v1.8.18](v1.8.18.md)<br>14 May 2018
+  - 15 additions
+  - 16 changes
+  - 12 fixes
+  - 2 removals
+- [v1.8.17](v1.8.17.md)<br>18 October 2017
+  - 1 addition
+  - 4 changes
+  - 4 fixes
+  - 1 removal
+- [v1.8.15-1](v1.8.15-1.md)<br>5 January 2017
+  - 5 changes
+  - 1 removal
+- [v1.8.15](v1.8.15.md)<br>15 November 2016
+  - 1 addition
+  - 1 change
+- [v1.8.14](v1.8.14.md)<br>11 October 2016
+  - 3 additions
+  - 5 changes
+  - 6 fixes
+- [v1.8.12](v1.8.12.md)<br>2 April 2014
+  - 3 additions
+  - 3 changes
+  - 4 fixes
+- [v1.8.11](v1.8.11.md)<br>22 April 2012
+  - 2 additions
+  - 3 changes
+  - 1 fix
+  - 1 removal
+- [v1.8.10](v1.8.10.md)<br>3 April 2012
+  - 1 addition
+  - 1 fix
+  - 1 removal
+- [v1.8.9](v1.8.9.md)<br>26 February 2012

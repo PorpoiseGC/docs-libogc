@@ -3,6 +3,7 @@ rootPage: index
 files:
     index: README.md
     api: docs/api/README.md
+    releases: docs/releases/README.md
 headings: { index: "libogc docs" }
 sections:
     "Start":
@@ -177,3 +178,63 @@ sections:
             api/modplay-mixer: "modplay/mixer.h"
             api/modplay-modplay: "modplay/modplay.h"
             api/modplay-semitonetab: "modplay/semitonetab.h"
+    # The releases, made by tools/releases.mjs.
+    "Releases":
+        side: Releases
+        pages:
+            releases: "All releases"
+    "Version 3":
+        side: Releases
+        pages:
+            "releases/v3.2.1": "v3.2.1"
+            "releases/v3.2.0": "v3.2.0"
+            "releases/v3.1.0": "v3.1.0"
+            "releases/v3.0.4": "v3.0.4"
+            "releases/v3.0.3": "v3.0.3"
+            "releases/v3.0.2": "v3.0.2"
+            "releases/v3.0.1": "v3.0.1"
+            "releases/v3.0.0": "v3.0.0"
+    "Version 2":
+        side: Releases
+        folded: true
+        pages:
+            "releases/v2.14.1": "v2.14.1"
+            "releases/v2.14.0": "v2.14.0"
+            "releases/v2.13.0": "v2.13.0"
+            "releases/v2.12.2": "v2.12.2"
+            "releases/v2.12.1": "v2.12.1"
+            "releases/v2.12.0": "v2.12.0"
+            "releases/v2.11.0": "v2.11.0"
+            "releases/v2.10.0": "v2.10.0"
+            "releases/v2.9.0": "v2.9.0"
+            "releases/v2.8.0": "v2.8.0"
+            "releases/v2.7.0": "v2.7.0"
+            "releases/v2.6.0": "v2.6.0"
+            "releases/v2.5.0": "v2.5.0"
+            "releases/v2.4.1": "v2.4.1"
+            "releases/v2.4.0": "v2.4.0"
+            "releases/v2.3.1": "v2.3.1"
+            "releases/v2.3.0": "v2.3.0"
+            "releases/v2.2.1": "v2.2.1"
+            "releases/v2.2.0": "v2.2.0"
+            "releases/v2.1.0": "v2.1.0"
+            "releases/v2.0.0": "v2.0.0"
+    "Version 1":
+        side: Releases
+        folded: true
+        pages:
+            "releases/v1.8.24": "v1.8.24"
+            "releases/v1.8.23": "v1.8.23"
+            "releases/v1.8.22": "v1.8.22"
+            "releases/v1.8.21": "v1.8.21"
+            "releases/v1.8.20": "v1.8.20"
+            "releases/v1.8.19": "v1.8.19"
+            "releases/v1.8.18": "v1.8.18"
+            "releases/v1.8.17": "v1.8.17"
+            "releases/v1.8.15-1": "v1.8.15-1"
+            "releases/v1.8.15": "v1.8.15"
+            "releases/v1.8.14": "v1.8.14"
+            "releases/v1.8.12": "v1.8.12"
+            "releases/v1.8.11": "v1.8.11"
+            "releases/v1.8.10": "v1.8.10"
+            "releases/v1.8.9": "v1.8.9"

@@ -1,0 +1,1067 @@
+[
+ {
+  "name": "v3.2.1",
+  "date": "2026-10-15",
+  "before": "v3.2.0",
+  "onGitHub": true,
+  "notes": "## Changes\n\n* Restored `LWP_SetThreadPriority` behavior when called with `LWP_THREAD_NULL`\n* WiiSD: never split a buffer across 4k boundary #276 by @DacoTaco in https://github.com/devkitPro/libogc/pull/277\n* Further improvements to overall system stability and other minor adjustments have been made to enhance the user experience.\n\n**Full Changelog**: https://github.com/devkitPro/libogc/compare/v3.2.0...v3.2.1"
+ },
+ {
+  "name": "v3.2.0",
+  "date": "2026-10-10",
+  "before": "v3.1.0",
+  "onGitHub": true,
+  "notes": "## tuxedo changes\n\n- Added timeslicing support (SYS_SetTimeslice), now active by default when using LWP threads for compatibility with libogc 2.x\n- Added KThreadSetSwitchCallback (used to implement timeslicing)\n- Added structures and definitions for low MEM1/MEM2 locations\n- Added PPCBusyWait{Unit} functions (supersedes udelay)\n- Fixed context switch to save/restore GQRs\n- Minor fast path optimization in FPU context switch\n\n## Other changes\n\n- Added new consolidated driver for the official GameCube Broadband Adapter (BBA), which is now used by lwIP and libdb\n- Added EXI_LockSync and EXI_Transfer helper functions\n- Changed system initialization to obey defined MEM1/MEM2 arena boundaries\n- Changed WPAD to manage its memory using regular malloc/free by @Zarithya in https://github.com/devkitPro/libogc/pull/266\n- Changed SYS_Report to avoid doing anything on real consoles\n- Fixed console management when using both CON_Init and CON_InitEx by @Naim2000 in https://github.com/devkitPro/libogc/pull/270\n- Fixed console code to store the cache after framebuffer clear by @mardy in https://github.com/devkitPro/libogc/pull/271\n- Fixed several bugs and oversights in EXI code\n- Fixed several bugs and oversights in DSP code\n- Fixed bootstub compatibility on GameCube with some loaders\n- Removed some obsolete and dead code in sdgecko driver\n- Further improvements to overall system stability and other minor adjustments have been made to enhance the user experience.\n\n**Full Changelog**: https://github.com/devkitPro/libogc/compare/v3.1.0...v3.2.0"
+ },
+ {
+  "name": "v3.1.0",
+  "date": "2026-05-02",
+  "before": "v3.0.4",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* Fix clock_gettime() and tick_nanosecs() macro by @mardy in https://github.com/devkitPro/libogc/pull/263\n* kprintf: write to stderr, not stdout by @mardy in https://github.com/devkitPro/libogc/pull/257\n* tuxedo: fix KThreadYield from ISR when the current thread is the idle thread\n* tuxedo: fix resume/suspend of higher prio thread within the same ISR\n* gx: revise __GXCPInterruptHandler to avoid spurious underflow/overflow IRQs"
+ },
+ {
+  "name": "v3.0.4",
+  "date": "2026-02-23",
+  "before": "v3.0.3",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* fix old style function definitions by @WinterMute in https://github.com/devkitPro/libogc/pull/253\n* lwpcompat: fix return value of LWP_SemPost() by @mardy in https://github.com/devkitPro/libogc/pull/254\n* tuxedo: implement lock_try_acquire(_recursive) syscalls\n* resolve impossible constraints at O0"
+ },
+ {
+  "name": "v3.0.3",
+  "date": "2026-02-01",
+  "before": "v3.0.2",
+  "onGitHub": true,
+  "notes": "* readd default system call exception handler"
+ },
+ {
+  "name": "v3.0.2",
+  "date": "2026-01-29",
+  "before": "v3.0.1",
+  "onGitHub": true,
+  "notes": "As always, recommended and supported installation for all our releases is via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)\n\n* fix h_addrtype and h_length sizes for wii\n* lower footprint inet_pton and related functions adopted from libnx\n* remove some duplicate defines in network.h\n* net_socket: implement SOCK_NONBLOCK\n* force socket protocol to IPPROTO_IP internally on wii for compatibility."
+ },
+ {
+  "name": "v3.0.1",
+  "date": "2026-01-26",
+  "before": "v3.0.0",
+  "onGitHub": true,
+  "notes": "As always, recommended and supported installation for all our releases is via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)\n\n* restore mask32 \n* lwpc_thread: fill output handle before starting the thread"
+ },
+ {
+  "name": "v3.0.0",
+  "date": "2026-01-25",
+  "before": "v2.14.1",
+  "onGitHub": true,
+  "notes": "## What's Changed\n- WD/Wifi: Add Wifi control implementations by @abdelali221 in https://github.com/devkitPro/libogc/pull/247\n- Tuxedo: A new Calico based low level support library\n    - provide lwp compatible API to Tuxedo threading, replacing lwp. This frees up around 1MB of system ram previously being used for lwp heap.\n    - implement pthread/c11/std::thread support with devkitPPC r49 syscalls\n- Add standard BSD socket headers and provide shims to existing socket code.\n- default processing of reset and power button events now handled by SYS_MainLoop. See updated example code."
+ },
+ {
+  "name": "v2.14.1",
+  "date": "2026-01-17",
+  "before": "v2.14.0",
+  "onGitHub": true,
+  "notes": "Minor update to prevent spurious crashes in user code.\n\n## What's Changed\n* CON_Init: prevent OOB writes. by @WinterMute in https://github.com/devkitPro/libogc/pull/248"
+ },
+ {
+  "name": "v2.14.0",
+  "date": "2026-01-09",
+  "before": "v2.13.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* gx: define GX_TEXMAPNULL as GX_TEXMAP_NULL by @xOx-Liy-Codez-XD-oXo in https://github.com/devkitPro/libogc/pull/233\n* wiimote: Send status request after command fails by @Zarithya in https://github.com/devkitPro/libogc/pull/237\n* Wiimote: Fix issues when errors cause WPAD early shutdown by @Zarithya in https://github.com/devkitPro/libogc/pull/238\n* Wiimote nunchuk calibration by @Zarithya in https://github.com/devkitPro/libogc/pull/239\n* console: fix endless loop when redirecting console to gecko without initializing any video console by @Aurelio92 in https://github.com/devkitPro/libogc/pull/244\n* Clear Wiimote active list on poweroff by @Zarithya in https://github.com/devkitPro/libogc/pull/240\n* prevent cyclic dependency between libogc & wiiuse by @WinterMute in https://github.com/devkitPro/libogc/pull/245\n\n## New Contributors\n* @xOx-Liy-Codez-XD-oXo made their first contribution in https://github.com/devkitPro/libogc/pull/233\n* @Aurelio92 made their first contribution in https://github.com/devkitPro/libogc/pull/244"
+ },
+ {
+  "name": "v2.13.0",
+  "date": "2025-09-04",
+  "before": "v2.12.2",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* wiimote: Add wireless controller syncing functionality by @Zarithya in https://github.com/devkitPro/libogc/pull/197\n* wiimote: Fix registered Wiimotes unable to get active slot by @Zarithya in https://github.com/devkitPro/libogc/pull/226\n* wiimote: Clear used wiimotes on shutdown by @Zarithya in https://github.com/devkitPro/libogc/pull/228\n* wiimote: flesh out Wii U Pro Controller support by @Zarithya in https://github.com/devkitPro/libogc/pull/227\n* wiimote: now correctly authenticate wiimotes, making them disconnect correctly \n* console: fix writing out of bounds and writing unused memory by @LiquidFenrir in https://github.com/devkitPro/libogc/pull/229\n* SD: enable SDHS support by @DacoTaco in https://github.com/devkitPro/libogc/pull/232\n* exceptions: add reload message to exception screen by @abdelali221  in https://github.com/devkitPro/libogc/pull/231\n* network_wii: fix incorrect STACK_ALIGN usage\n* es: fix invalid operator precedence in ISALIGNED macro\n* processor: tell compiler that we are modifying the conditional flags\n* video : Reverted RGB changes due to stability issues\n* stm: correctly set bits when shutting down to idle\n\n## New Contributors\n* @Zarithya made their first contribution in https://github.com/devkitPro/libogc/pull/197\n* @abdelali221 made their first contribution in https://github.com/devkitPro/libogc/pull/231\n* @LiquidFenrir made their first contribution in https://github.com/devkitPro/libogc/pull/229"
+ },
+ {
+  "name": "v2.12.2",
+  "date": "2025-07-06",
+  "before": "v2.12.1",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "5a62662",
+    "changes": [
+     "ensure proper libversion is built"
+    ]
+   },
+   {
+    "hash": "d6070b2",
+    "changes": [
+     "generate version from git tag with external override"
+    ]
+   },
+   {
+    "hash": "fa7aa99",
+    "changes": [
+     "Console fixes (#222)"
+    ]
+   },
+   {
+    "hash": "a31e73e",
+    "changes": [
+     "correctly set library version"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v2.12.1",
+  "date": "2025-06-20",
+  "before": "v2.12.0",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "9d15225",
+    "changes": [
+     "fix positional args"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v2.12.0",
+  "date": "2025-06-20",
+  "before": "v2.11.0",
+  "onGitHub": true,
+  "notes": "As always, recommended and supported installation for all our releases is via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)\n\n## What's Changed\n* gx: fix a copy&paste error recently introduced in GX_SetTevIndTile() by @mardy in https://github.com/devkitPro/libogc/pull/213\n* remove unused spinlock header by @WinterMute in https://github.com/devkitPro/libogc/pull/214\n* implement time syscalls. Closes #199 by @WinterMute in https://github.com/devkitPro/libogc/pull/215\n* Video: refactor rgb to not change the video structs by @DacoTaco in https://github.com/devkitPro/libogc/pull/216\n* Clean up code a bit by @DacoTaco in https://github.com/devkitPro/libogc/pull/218\n* Console: improvements by porting code from libctru by @WinterMute in https://github.com/devkitPro/libogc/pull/220\n* printconsole api and escape code parsing refactor by @WinterMute in https://github.com/devkitPro/libogc/pull/221"
+ },
+ {
+  "name": "v2.11.0",
+  "date": "2025-05-25",
+  "before": "v2.10.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* add more ES functions by @Naim2000 in https://github.com/devkitPro/libogc/pull/191 and https://github.com/devkitPro/libogc/pull/193\n* minor network and ES fixes by @DacoTaco in https://github.com/devkitPro/libogc/pull/196\n* network: implement net_select() for the Wii by @mardy in https://github.com/devkitPro/libogc/pull/192\n* network: use IOCTL constant instead of magic number by @mardy in https://github.com/devkitPro/libogc/pull/195\n* console: refactor code to correctly write to the buffer offsets by @DacoTaco in https://github.com/devkitPro/libogc/pull/194\n* video: add support for RGB/VGA output by @shizmob in https://github.com/devkitPro/libogc/pull/167\n* video: fix PAL60 by moving the encoder setup away from irq handler by @DacoTaco in https://github.com/devkitPro/libogc/pull/208\n* OSReport: fix sending message when its larger than the buffer #205 by @DacoTaco in https://github.com/devkitPro/libogc/pull/206\n* replace kprintf with Calico's dietPrint. Closes #75 by @WinterMute in https://github.com/devkitPro/libogc/pull/209\n* Get rid of some more magic numbers by @mardy in https://github.com/devkitPro/libogc/pull/200\n* Mark code inspired by and derived from code contributed to RTEMS by OAR. by @WinterMute in https://github.com/devkitPro/libogc/pull/210\n* usbstorage: allow variable sector sizes by @WinterMute in https://github.com/devkitPro/libogc/pull/211\n\n## New Contributors\n* @Naim2000 made their first contribution in https://github.com/devkitPro/libogc/pull/191\n* @shizmob made their first contribution in https://github.com/devkitPro/libogc/pull/167\n\nRecommended and supported installation for all our releases is via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.10.0",
+  "date": "2024-12-22",
+  "before": "v2.9.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* Minor GX documentation improvements by @mardy in https://github.com/devkitPro/libogc/pull/182\n* crypto: allow data to be passed that is larger than msg block by @DacoTaco in https://github.com/devkitPro/libogc/pull/184\n* sha: remove 64 byte alignment on input & split up SHA_Finalize and SHA_Calculate by @DacoTaco in https://github.com/devkitPro/libogc/pull/186\n\nRecommended and supported installation for all our releases is via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.9.0",
+  "date": "2024-10-04",
+  "before": "v2.8.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* net: do wii network transfers in blocks by @DacoTaco in https://github.com/devkitPro/libogc/pull/178\n* net: refactor if_config to also fetch gateway & network mask #179 by @DacoTaco in https://github.com/devkitPro/libogc/pull/180"
+ },
+ {
+  "name": "v2.8.0",
+  "date": "2024-06-23",
+  "before": "v2.7.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* gx: add get texture filters by @mardy in https://github.com/devkitPro/libogc/pull/175\n* gx: use correct constant name for PASSCLR operation by @mardy in https://github.com/devkitPro/libogc/pull/176\n\nRecommended and supported installation is through [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.7.0",
+  "date": "2024-05-13",
+  "before": "v2.6.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* ios: some ios' load slower than others, wait at least 1000µs for IPC by @DacoTaco in https://github.com/devkitPro/libogc/pull/171\n* gu: add a function to multiply 4x4 matrices by @mardy in https://github.com/devkitPro/libogc/pull/172\n* gx: add GX_GetTexObjLOD() by @mardy in https://github.com/devkitPro/libogc/pull/173\n\nRecommended and supported installation is through [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.6.0",
+  "date": "2024-03-22",
+  "before": "v2.5.0",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* Fixed setting cmdblk state incorrectly on cancels by @Exortile in https://github.com/devkitPro/libogc/pull/168\n* libasnd: Fixed the swapped stereo problem by @Wohlstand in https://github.com/devkitPro/libogc/pull/170\n* correct addrlen in net_connect\n* implement net_getsockname for Wii\n* convert line endings to \\r for Dolphin\n* aes: return the changed aes iv back to the caller\n\nRecommended and supported installation is through [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.5.0",
+  "date": "2023-12-30",
+  "before": "v2.4.1",
+  "onGitHub": true,
+  "notes": "## What's Changed\n* sha: fix define name to not confuse and clash with actual sha block size by @DacoTaco in https://github.com/devkitPro/libogc/pull/155\n* Move MAX_SND_VOICES to header file by @1011X in https://github.com/devkitPro/libogc/pull/158\n* fix: generic fixes from extrems by @DacoTaco in https://github.com/devkitPro/libogc/pull/159\n* fix: several card fixes by extrems by @DacoTaco in https://github.com/devkitPro/libogc/pull/161\n* Fix typo by @Crayon2000 in https://github.com/devkitPro/libogc/pull/162\n* add support for Dolphin debug messages by @WinterMute in https://github.com/devkitPro/libogc/pull/164\n\n## New Contributors\n* @Crayon2000 made their first contribution in https://github.com/devkitPro/libogc/pull/162\n\nRecommended and supported installation is through [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.4.1",
+  "date": "2023-05-29",
+  "before": "v2.4.0",
+  "onGitHub": true,
+  "notes": "* implement __getreent syscall by @WinterMute in https://github.com/devkitPro/libogc/pull/151\n* libdb: implement qfThreadInfo & qsThreadInfo by @WinterMute in https://github.com/devkitPro/libogc/pull/154\n* use github workflow to build doxygen docs on tag by @WinterMute in https://github.com/devkitPro/libogc/pull/152\n\nRecommended and supported installation is through [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v2.4.0",
+  "date": "2023-04-16",
+  "before": "v2.3.1",
+  "onGitHub": true,
+  "notes": "## fixes:\n* fix reading memory card address >= 0x800000 by @suloku in https://github.com/devkitPro/libogc/pull/121\n* fix reset button not being detected on gamecube by @DacoTaco in https://github.com/devkitPro/libogc/pull/124\n* use const in GX calls to allow for better code generation by @1011X in https://github.com/devkitPro/libogc/pull/118\n* fix dsp state setting with certain messages  by @DacoTaco in https://github.com/devkitPro/libogc/pull/139\n* fix AESND_Reset, it no longer hangs the system by @DacoTaco in https://github.com/devkitPro/libogc/pull/143\n* fix Video_Init, it now gives VI time to respond to the register pokes @DacoTaco in https://github.com/devkitPro/libogc/pull/144\n* correctly offset the console x/y with the given coordinates y @DacoTaco in https://github.com/devkitPro/libogc/pull/146 https://github.com/devkitPro/libogc/pull/147\n* correctly fetch time when starting the application by @DacoTaco in https://github.com/devkitPro/libogc/pull/148\n* ipc: check memory translation on incoming messages in by @Extrems in https://github.com/devkitPro/libogc/commit/d91c59aaf37e54056af38d1244da0c5e28fabace\n\n## features:\n* add argument parameters to the AESND callbacks by @HTV04 in https://github.com/devkitPro/libogc/pull/129\n* allow retries of if_config by @bendmorris in https://github.com/devkitPro/libogc/pull/99\n* implement the AES & SHA1 engines on the wii by @DacoTaco in https://github.com/devkitPro/libogc/pull/136 https://github.com/devkitPro/libogc/pull/132 https://github.com/devkitPro/libogc/pull/133\n* implement getsockopt by @bendmorris in https://github.com/devkitPro/libogc/pull/105\n* implement GX_SetTevIndWarp by @gamemasterplc in https://github.com/devkitPro/libogc/pull/66\n* implement VIDEO_GetVideoScanMode by @DacoTaco in https://github.com/devkitPro/libogc/pull/144\n\n## New Contributors\n* @suloku made their first contribution in https://github.com/devkitPro/libogc/pull/121\n* @carstene1ns made their first contribution in https://github.com/devkitPro/libogc/pull/119\n* @MasterofGalaxies made their first contribution in https://github.com/devkitPro/libogc/pull/122\n* @techflashYT made their first contribution in https://github.com/devkitPro/libogc/pull/127\n* @HTV04 made their first contribution in https://github.com/devkitPro/libogc/pull/129\n* @bendmorris made their first contribution in https://github.com/devkitPro/libogc/pull/99\n* @1011X made their first contribution in https://github.com/devkitPro/libogc/pull/118\n* @gamemasterplc made their first contribution in https://github.com/devkitPro/libogc/pull/66\n* @muff1n1634 made their first contribution in https://github.com/devkitPro/libogc/pull/135\n* @mardy made their first contribution in https://github.com/devkitPro/libogc/pull/134"
+ },
+ {
+  "name": "v2.3.1",
+  "date": "2021-07-02",
+  "before": "v2.3.0",
+  "onGitHub": true,
+  "notes": "- use standard bool in mp3player code."
+ },
+ {
+  "name": "v2.3.0",
+  "date": "2021-06-17",
+  "before": "v2.2.1",
+  "onGitHub": true,
+  "notes": "- memory card fixes & adjustments from @DacoTaco in https://github.com/devkitPro/libogc/pull/116"
+ },
+ {
+  "name": "v2.2.1",
+  "date": "2021-05-25",
+  "before": "v2.2.0",
+  "onGitHub": true,
+  "notes": "- remove use of deprecated register keyword for gcc 11\n- Several issues were fixed, and usability and stability were improved."
+ },
+ {
+  "name": "v2.2.0",
+  "date": "2021-05-11",
+  "before": "v2.1.0",
+  "onGitHub": true,
+  "notes": "- Cleanup and add memory clobbers to ISR operations\n- Rearrange headers to avoid collisions and aid porting\n- lwIP: Refresh pbuf code with cherry-picked upstream\n- fix 3rd party classic controllers that don't send calibration data.\n- Several issues were fixed, and usability and stability were improved.\n\n\nbinaries available via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)\n\nThis, and other releases announced in our  [May Updates list](https://devkitpro.org/viewtopic.php?f=13&t=9205&p=17043#p17043)"
+ },
+ {
+  "name": "v2.1.0",
+  "date": "2020-06-14",
+  "before": "v2.0.0",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "151ac57",
+    "changes": [
+     "Fix Hidv5 USB_Halt & Halt all usbkeyboard requests when closing device (#94)"
+    ]
+   },
+   {
+    "hash": "f0742da",
+    "changes": [
+     "next release is 2.1.0"
+    ]
+   },
+   {
+    "hash": "f649f7a",
+    "changes": [
+     "aesnd: add AESND_SetVoiceDelay"
+    ]
+   },
+   {
+    "hash": "eac8fe2",
+    "changes": [
+     "aesnd: add unsigned PCM support"
+    ]
+   },
+   {
+    "hash": "4d95d74",
+    "changes": [
+     "aesnd: correct default voice volume"
+    ]
+   },
+   {
+    "hash": "ad8a16f",
+    "changes": [
+     "aesnd: use more accurate frequency calc"
+    ]
+   },
+   {
+    "hash": "76dac37",
+    "changes": [
+     "dsp binary dependencies"
+    ]
+   },
+   {
+    "hash": "177b2eb",
+    "changes": [
+     "set dsp binary dependencies"
+    ]
+   },
+   {
+    "hash": "d20f9bd",
+    "changes": [
+     "remove extraneous files"
+    ]
+   },
+   {
+    "hash": "8c558ad",
+    "changes": [
+     "use compiled dsp binaries"
+    ]
+   },
+   {
+    "hash": "bfb705f",
+    "changes": [
+     "build dsp binaries from source"
+    ]
+   },
+   {
+    "hash": "8d525d4",
+    "changes": [
+     "Add a few 4x4 matrix functions (#93)"
+    ]
+   },
+   {
+    "hash": "5337ed0",
+    "changes": [
+     "button masks are unsigned"
+    ]
+   },
+   {
+    "hash": "2c97035",
+    "changes": [
+     "Allow setting speed per-channel (#92)"
+    ]
+   },
+   {
+    "hash": "d2be362",
+    "changes": [
+     "lwIP fixes (#80)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v2.0.0",
+  "date": "2020-06-08",
+  "before": "v1.8.24",
+  "onGitHub": true,
+  "notes": "- Fix unaligned IPL ROM read, use 32MHz\n- Add missing render modes, fix PAL timings\n- Support Game Boy Player startup settings\n- SI fixes and additions\n- Further improvements to overall system stability and other minor adjustments have been made to enhance the user experience.\n\nbinaries available via [devkitPro pacman](https://devkitpro.org/wiki/devkitPro_pacman)"
+ },
+ {
+  "name": "v1.8.24",
+  "date": "2020-04-19",
+  "before": "v1.8.23",
+  "onGitHub": true,
+  "notes": "* fix memset warning\n* fix stat for latest newlib\n* fix _SHIFTL macro usage (#76)\n* Fix POLL* definitions per Dolphin (#73)\n* Cleanup in audio.c (#72)\n* gx: Fix definitions for GXMatrixType and swapped comments (#74)\n* Fix random crash on thread exit\n* Fix unlocked memory cards\n* Fix multi-sector read\n* Fix __gcsd_isInserted\n* Fix __gcsd_startup"
+ },
+ {
+  "name": "v1.8.23",
+  "date": "2020-04-19",
+  "before": "v1.8.22",
+  "onGitHub": true,
+  "notes": "* Improve video quality on Wii\n* SDSP2 support"
+ },
+ {
+  "name": "v1.8.22",
+  "date": "2019-03-26",
+  "before": "v1.8.21",
+  "onGitHub": true,
+  "notes": "* Correct printf argument in DVD_LowGetStatus() (https://github.com/devkitPro/libogc/pull/60)\n* Mark file-scope arrays as const where applicable (https://github.com/devkitPro/libogc/pull/61)\n* allow signed scale in CAST_SetGQR* macros."
+ },
+ {
+  "name": "v1.8.21",
+  "date": "2018-11-14",
+  "before": "v1.8.20",
+  "onGitHub": true,
+  "notes": "* Fix gettod_r tv_usec\n* Fix time functions on wii\n* Use newlib sleep functions with hook\n* fix GX_ReadClksPerVtx() shift\n* fix warnings with devkitPPC r33\n* Further improvements to overall system stability and other minor adjustments to enhance the user experience."
+ },
+ {
+  "name": "v1.8.20",
+  "date": "2018-05-27",
+  "before": "v1.8.19",
+  "onGitHub": true,
+  "commits": [
+   {
+    "hash": "b4ad947",
+    "changes": [
+     "fixes for devkitPPC r31"
+    ]
+   },
+   {
+    "hash": "4a6b10b",
+    "changes": [
+     "next release is 1.8.20"
+    ]
+   },
+   {
+    "hash": "71fc733",
+    "changes": [
+     "fix __card_freeblock for single block files"
+    ]
+   },
+   {
+    "hash": "9b9d689",
+    "changes": [
+     "fix off by 1"
+    ]
+   },
+   {
+    "hash": "2ef0e01",
+    "changes": [
+     "binutils 2.30 doesn't like -mregnames"
+    ]
+   },
+   {
+    "hash": "7ab5802",
+    "changes": [
+     "libogc/system: Make dsp_initcode const (#51)"
+    ]
+   },
+   {
+    "hash": "507c80a",
+    "changes": [
+     "use Doxyfile for doozer built docs"
+    ]
+   },
+   {
+    "hash": "f4c7911",
+    "changes": [
+     "Create CNAME"
+    ]
+   },
+   {
+    "hash": "769d6e7",
+    "changes": [
+     "add doozer builds"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.19",
+  "date": "2018-05-16",
+  "before": "v1.8.18",
+  "onGitHub": true,
+  "notes": "* fix DESTDIR"
+ },
+ {
+  "name": "v1.8.18",
+  "date": "2018-05-14",
+  "before": "v1.8.17",
+  "onGitHub": true,
+  "commits": [
+   {
+    "hash": "d3798b9",
+    "changes": [
+     "new version for release"
+    ]
+   },
+   {
+    "hash": "f9be9b4",
+    "changes": [
+     "add DESTDIR for packaging"
+    ]
+   },
+   {
+    "hash": "213e76c",
+    "changes": [
+     "fix zero terminator check"
+    ]
+   },
+   {
+    "hash": "2ac63f3",
+    "changes": [
+     "fix read from pointer"
+    ]
+   },
+   {
+    "hash": "2b85b1d",
+    "changes": [
+     "libogc/gx: Make fixed values/arrays const where applicable (#50)"
+    ]
+   },
+   {
+    "hash": "cec4d66",
+    "changes": [
+     "libogc/gu: Place register keyword before other keywords in declarations (#49)"
+    ]
+   },
+   {
+    "hash": "f89ae1a",
+    "changes": [
+     "libogc/isfs: Expose ISFS_Format() and ISFS_FormatAsync() in the public header (#48)"
+    ]
+   },
+   {
+    "hash": "7f23f83",
+    "changes": [
+     "libogc/console: Don't cast away const in __console_write (#46)"
+    ]
+   },
+   {
+    "hash": "e5744a5",
+    "changes": [
+     "libogc/system: Don't cast away volatile in __dsp_bootstrap() (#47)"
+    ]
+   },
+   {
+    "hash": "568b7a8",
+    "changes": [
+     "libogc/system: Expose SYS_ResetPMC() in the public header"
+    ]
+   },
+   {
+    "hash": "74906f6",
+    "changes": [
+     "libogc/usbstorage: Use sec_t to represent sector arguments in Read/WriteSectors()"
+    ]
+   },
+   {
+    "hash": "bef44f0",
+    "changes": [
+     "gcsd: Correct writeSectors prototypes"
+    ]
+   },
+   {
+    "hash": "ef70c6b",
+    "changes": [
+     "general: Remove casts in DISC_INTERFACE initializers"
+    ]
+   },
+   {
+    "hash": "5bd5a6e",
+    "changes": [
+     "libogc/usbstorage: Expose USBStorage_Deinitialize() in the public header (#42)"
+    ]
+   },
+   {
+    "hash": "6142c7b",
+    "changes": [
+     "wiiuse/motion_plus: Include motion_plus.h (#43)"
+    ]
+   },
+   {
+    "hash": "a0be00e",
+    "changes": [
+     "libogc/dsp: Expose DSP_GetDMAStatus() in the public header (#41)"
+    ]
+   },
+   {
+    "hash": "e939e22",
+    "changes": [
+     "wiiuse/wpad: Amend prototypes for functions with no arguments (#39)"
+    ]
+   },
+   {
+    "hash": "c25f20d",
+    "changes": [
+     "mp3player: Amend function prototypes (#37)"
+    ]
+   },
+   {
+    "hash": "25c847f",
+    "changes": [
+     "lwbt/hci: Mark hci_get_link(), hci_cmd_ass(), and bte_hci_initcore_complete2() as internally linked (#38)"
+    ]
+   },
+   {
+    "hash": "6821346",
+    "changes": [
+     "libogc/texconv: Add missing include in .c file (#40)"
+    ]
+   },
+   {
+    "hash": "dca8c03",
+    "changes": [
+     "libogc/si: Expose SI_SetXY() and SI_SetSamplingRate() in the public header (#33)"
+    ]
+   },
+   {
+    "hash": "c3da9cd",
+    "changes": [
+     "libogc/gx: Expose GX_SetTexCoordCylWrap() in the public header"
+    ]
+   },
+   {
+    "hash": "ca47dfe",
+    "changes": [
+     "libogc/gx: Expose GX_LoadNrmMtxImm3x3() in the public header"
+    ]
+   },
+   {
+    "hash": "fd33940",
+    "changes": [
+     "libogc/card: Make __card_findnext() internally linked (#32)"
+    ]
+   },
+   {
+    "hash": "191eac1",
+    "changes": [
+     "libdb: Add missing void in empty function parameter lists (#36)"
+    ]
+   },
+   {
+    "hash": "f8158e1",
+    "changes": [
+     "libogc/card_io: Expose missing function prototypes in public header (#34)"
+    ]
+   },
+   {
+    "hash": "a0f9dca",
+    "changes": [
+     "libogc/wiisd: Make functions internally linked where applicable (#35)"
+    ]
+   },
+   {
+    "hash": "2b659d3",
+    "changes": [
+     "libogc/dvd: Make four other functions internally linked (#30)"
+    ]
+   },
+   {
+    "hash": "4507735",
+    "changes": [
+     "libogc/dvd: Make functions internally linked where applicable"
+    ]
+   },
+   {
+    "hash": "af3f557",
+    "changes": [
+     "libogc/system: Add missing null check before dereference of function callback in __STMEventHandler()"
+    ]
+   },
+   {
+    "hash": "5714b83",
+    "changes": [
+     "libogc/system: Correct parameter lists for interrupt handlers"
+    ]
+   },
+   {
+    "hash": "a6c0033",
+    "changes": [
+     "libogc/exception: Correct prototypes for exception handlers"
+    ]
+   },
+   {
+    "hash": "6b1a884",
+    "changes": [
+     "libdi: Remove now-unnecessary casts in the Wii disc interface struct definition"
+    ]
+   },
+   {
+    "hash": "4987aa8",
+    "changes": [
+     "libdi: Amend prototypes for functions with no arguments"
+    ]
+   },
+   {
+    "hash": "6413e94",
+    "changes": [
+     "lwbt: Amend prototypes that take no arguments"
+    ]
+   },
+   {
+    "hash": "f356d64",
+    "changes": [
+     "gc/network: Add missing void in empty parameter list for net_init()"
+    ]
+   },
+   {
+    "hash": "4552d8e",
+    "changes": [
+     "asndlib: Amend prototypes for functions that have no arguments"
+    ]
+   },
+   {
+    "hash": "8e76957",
+    "changes": [
+     "aesndlib: Amend prototypes for functions with no arguments"
+    ]
+   },
+   {
+    "hash": "ab78feb",
+    "changes": [
+     "general: Amend prototypes for functions with empty argument lists"
+    ]
+   },
+   {
+    "hash": "0d77b51",
+    "changes": [
+     "ogc/arqmgr: Correct documentation comments"
+    ]
+   },
+   {
+    "hash": "25af6f9",
+    "changes": [
+     "ogc/arqmgr: Correct prototypes of functions with empty argument lists"
+    ]
+   },
+   {
+    "hash": "2f99bd0",
+    "changes": [
+     "ogc/arqmgr: Add ARQM_Pop to the public header"
+    ]
+   },
+   {
+    "hash": "5f50244",
+    "changes": [
+     "wiiuse/wiiuse: Fix dereference before null check in wiiuse_send_next_command() (#21)"
+    ]
+   },
+   {
+    "hash": "5de658c",
+    "changes": [
+     "libogc/card: Amend printf format string in CARD_Init() (#20)"
+    ]
+   },
+   {
+    "hash": "3a31292",
+    "changes": [
+     "Fix c_guQuatAdd and c_guQuatSub (#18)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.17",
+  "date": "2017-10-18",
+  "before": "v1.8.15-1",
+  "onGitHub": true,
+  "commits": [
+   {
+    "hash": "19559a9",
+    "changes": [
+     "remove redundant code"
+    ]
+   },
+   {
+    "hash": "6302b37",
+    "changes": [
+     "Add net_gethostip and net_get_mac_address for GameCube (#16)"
+    ]
+   },
+   {
+    "hash": "3331a10",
+    "changes": [
+     "texconv.h: fix header guard (#15)"
+    ]
+   },
+   {
+    "hash": "812a61c",
+    "changes": [
+     "Fixed Wii U PRO controller min and max calibration"
+    ]
+   },
+   {
+    "hash": "8c16359",
+    "changes": [
+     "next release is 1.8.17"
+    ]
+   },
+   {
+    "hash": "06d0d0a",
+    "changes": [
+     "file descriptor is now void *"
+    ]
+   },
+   {
+    "hash": "3ce0f6b",
+    "changes": [
+     "update for newlib > 2.0.0"
+    ]
+   },
+   {
+    "hash": "392bf4f",
+    "changes": [
+     "use lwip internal BYTE_ORDER"
+    ]
+   },
+   {
+    "hash": "4dbd213",
+    "changes": [
+     "fix file permisssions"
+    ]
+   },
+   {
+    "hash": "152bebd",
+    "changes": [
+     "Fix for clock_gettime and _libogc_gettod_r"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.15-1",
+  "date": "2017-01-05",
+  "before": "v1.8.15",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "7a2dc7d",
+    "changes": [
+     "use -O2 to compile"
+    ]
+   },
+   {
+    "hash": "d5f7319",
+    "changes": [
+     "documentation: clarification",
+     "Size must be a multiple of the card's sector size when creating files."
+    ]
+   },
+   {
+    "hash": "edc5811",
+    "changes": [
+     "documentation: size must be multiple of sector size when creating memcard files"
+    ]
+   },
+   {
+    "hash": "22f59ef",
+    "changes": [
+     "Delete CNAME"
+    ]
+   },
+   {
+    "hash": "8d7e671",
+    "changes": [
+     "Create CNAME"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.15",
+  "date": "2016-11-15",
+  "before": "v1.8.14",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "81ab510",
+    "changes": [
+     "new version for release"
+    ]
+   },
+   {
+    "hash": "204a86f",
+    "changes": [
+     "ensure install target builds libs"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.14",
+  "date": "2016-10-11",
+  "before": "v1.8.12",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "4632b5b",
+    "changes": [
+     "Joystick calculation fixes from Extrems"
+    ]
+   },
+   {
+    "hash": "5a5125d",
+    "changes": [
+     "Improve Wii MotionPlus detection and initialization"
+    ]
+   },
+   {
+    "hash": "a4064a8",
+    "changes": [
+     "Apply http://devkitpro.org/viewtopic.php?p=15258#p15258"
+    ]
+   },
+   {
+    "hash": "4864b95",
+    "changes": [
+     "fix type warnings"
+    ]
+   },
+   {
+    "hash": "11dc924",
+    "changes": [
+     "fix breakage with gcc 5.2.x"
+    ]
+   },
+   {
+    "hash": "8223739",
+    "changes": [
+     "Case sensitivity"
+    ]
+   },
+   {
+    "hash": "4a7025f",
+    "changes": [
+     "if_config now requires and allows for a variable amount of dhcp retries."
+    ]
+   },
+   {
+    "hash": "4f77551",
+    "changes": [
+     "Fix SYS_Time, use __SYS_GetRTC rather than gettime"
+    ]
+   },
+   {
+    "hash": "62dc3a7",
+    "changes": [
+     "use strcasecmp instead of stricmp"
+    ]
+   },
+   {
+    "hash": "8c77b2f",
+    "changes": [
+     "fix mismatched function prototypes"
+    ]
+   },
+   {
+    "hash": "34d39ec",
+    "changes": [
+     "Add SYS_Time which returns ticks since 2000, useful for GC/Wii specific tasks, e.g: Gamecube saves, playrecord"
+    ]
+   },
+   {
+    "hash": "d5a1338",
+    "changes": [
+     "fixes for gamecube lwip from emu_kidid - http://devkitpro.org/viewtopic.php?f=15&t=8343&p=15235#p15235"
+    ]
+   },
+   {
+    "hash": "caf8086",
+    "changes": [
+     "Enable QOS guaranteed devices support"
+    ]
+   },
+   {
+    "hash": "2569f5c",
+    "changes": [
+     "Added Link Key request functions, so the user can specify the one he wants to use."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.12",
+  "date": "2014-04-02",
+  "before": "v1.8.11",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "b73bf34",
+    "changes": [
+     "use 16 byte alignment to stop linker complaints"
+    ]
+   },
+   {
+    "hash": "b36b896",
+    "changes": [
+     "Added BTE_ReadBdAddr function."
+    ]
+   },
+   {
+    "hash": "3c6f3dd",
+    "changes": [
+     "Fixed __card_getfilenum, earlier behavior used strnicmp and was returning the wrong file, examples include gczelda (TWW) and gczelda2(TP) return wrong values."
+    ]
+   },
+   {
+    "hash": "f8e5072",
+    "changes": [
+     "compensate for changed line endings in settings"
+    ]
+   },
+   {
+    "hash": "6b8e823",
+    "changes": [
+     "fix for gc mem card unlocking on wii - wii uses mem2 instead of aram"
+    ]
+   },
+   {
+    "hash": "49e3a2a",
+    "changes": [
+     "revert workaround for volatiles bug in gcc 4.7.0"
+    ]
+   },
+   {
+    "hash": "a676e81",
+    "changes": [
+     "fix message queues"
+    ]
+   },
+   {
+    "hash": "f55ee7f",
+    "changes": [
+     "ignore generated docs files"
+    ]
+   },
+   {
+    "hash": "eefc586",
+    "changes": [
+     "add generated archives to ignores, bump version for next release"
+    ]
+   },
+   {
+    "hash": "fabd9b2",
+    "changes": [
+     "Added GX_GetTexObj* functions"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.11",
+  "date": "2012-04-22",
+  "before": "v1.8.10",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "193ce6d",
+    "changes": [
+     "remove redundant declarations"
+    ]
+   },
+   {
+    "hash": "dd5d478",
+    "changes": [
+     "normalise eol markers"
+    ]
+   },
+   {
+    "hash": "3c33195",
+    "changes": [
+     "add memory barriers to prevent gcc 4.7.0 re-ordering/merging writes to write gather pipe"
+    ]
+   },
+   {
+    "hash": "2721f9b",
+    "changes": [
+     "ignore generated include folder"
+    ]
+   },
+   {
+    "hash": "0a757d2",
+    "changes": [
+     "Added 576p timing and rendermode. Adjusted 576i. Return scaling modes by default."
+    ]
+   },
+   {
+    "hash": "8f188e1",
+    "changes": [
+     "Fix memory corruption. Allow sample repeating with streaming voices.",
+     "Swap input channels."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.10",
+  "date": "2012-04-03",
+  "before": "v1.8.9",
+  "onGitHub": false,
+  "commits": [
+   {
+    "hash": "057cbc2",
+    "changes": [
+     "add ignores"
+    ]
+   },
+   {
+    "hash": "82fc71d",
+    "changes": [
+     "fix for wii_launchwitharg as per https://sourceforge.net/tracker/?func=detail&aid=3431985&group_id=114505&atid=668553"
+    ]
+   },
+   {
+    "hash": "a500bbc",
+    "changes": [
+     "revert wc24 change"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "v1.8.9",
+  "date": "2012-02-26",
+  "onGitHub": false,
+  "commits": []
+ }
+]
