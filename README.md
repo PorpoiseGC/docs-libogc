@@ -6,6 +6,7 @@ These docs describe **[libogc v3.2.1](https://github.com/devkitPro/libogc/tree/9
 
 These are not the official docs. The libogc project does not maintain them.
 
+- [Getting started](docs/getting-started.md): get the library and build a program.
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 
 ## Regenerate

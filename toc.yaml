@@ -5,10 +5,15 @@ files:
     api: docs/api/README.md
 headings: { index: "libogc docs" }
 sections:
+    "Start":
+        pages:
+            getting-started: "Getting started"
     "API reference":
+        side: API
         pages:
             api: "All headers"
     "Graphics and video":
+        side: API
         folded: true
         pages:
             api/gx: "ogc/gx.h"
@@ -21,11 +26,13 @@ sections:
             api/texconv: "ogc/texconv.h"
             api/tpl: "ogc/tpl.h"
     "Controllers and serial ports":
+        side: API
         folded: true
         pages:
             api/pad: "ogc/pad.h"
             api/si: "ogc/si.h"
     "Sound":
+        side: API
         folded: true
         pages:
             api/audio: "ogc/audio.h"
@@ -37,6 +44,7 @@ sections:
             api/mad: "mad.h"
             api/samplerate: "samplerate.h"
     "Discs, cards and storage":
+        side: API
         folded: true
         pages:
             api/dvd: "ogc/dvd.h"
@@ -52,11 +60,13 @@ sections:
             api/iso9660: "iso9660.h"
             api/usbgecko: "ogc/usbgecko.h"
     "Network":
+        side: API
         folded: true
         pages:
             api/network: "network.h"
             api/smb: "smb.h"
     "Threads and time":
+        side: API
         folded: true
         pages:
             api/lwp: "ogc/lwp.h"
@@ -66,6 +76,7 @@ sections:
             api/message: "ogc/message.h"
             api/lwp_watchdog: "ogc/lwp_watchdog.h"
     "System":
+        side: API
         folded: true
         pages:
             api/gccore: "gccore.h"
@@ -83,6 +94,7 @@ sections:
             api/sys-mkdev: "sys/mkdev.h"
             api/console: "ogc/console.h"
     "Tuxedo, the thread system":
+        side: API
         folded: true
         pages:
             api/tuxedo-thread: "tuxedo/thread.h"
@@ -102,6 +114,7 @@ sections:
             api/tuxedo-ppc-intrinsics: "tuxedo/ppc/intrinsics.h"
             api/tuxedo-ppc-spr: "tuxedo/ppc/spr.h"
     "Wii":
+        side: API
         folded: true
         pages:
             api/ipc: "ogc/ipc.h"
@@ -128,6 +141,7 @@ sections:
             api/wd: "ogc/wd.h"
             api/if_config: "ogc/if_config.h"
     "Internals":
+        side: API
         folded: true
         pages:
             api/lwp_heap: "ogc/lwp_heap.h"

@@ -149,5 +149,8 @@
       "modplay/modplay.h",
       "modplay/semitonetab.h"
     ]
-  }
+  },
+  "guides": [
+    "getting-started"
+  ]
 }
