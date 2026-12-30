@@ -37,7 +37,8 @@ Reference: [`ATTRIBUTE_ALIGN`](api/machine-processor.md#attribute_align), [`sec_
 Use them in place of libogc's, and give the drive a name:
 
 ```c
-DISC_INTERFACE drive = __io_gcdvd;
+static DISC_INTERFACE drive; // libogc uses it until you unmount the disc
+drive = __io_gcdvd;
 drive.isInserted = disc_is_in;
 drive.readSectors = read_sectors;
 
