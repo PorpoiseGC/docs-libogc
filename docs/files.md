@@ -25,6 +25,16 @@ Each place has a name, which starts the path of a file:
 | `carda:/` | An SD adapter in memory card Slot A |
 | `cardb:/` | An SD adapter in memory card Slot B |
 
+## Find files beside the program
+
+When [Swiss](https://github.com/emukidid/swiss-gc) starts the program from an SD card, `fatInitDefault` makes the folder of the program the working folder. A path without a device name then starts there:
+
+```c
+FILE *level = fopen("data/level1.txt", "r");
+```
+
+For `sd:/homebrew/boot.dol`, this opens `sd:/homebrew/data/level1.txt`.
+
 ## Load a file
 
 This loads a whole file into memory. Free the memory with `free` when you are done:

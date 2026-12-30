@@ -141,6 +141,9 @@ def faults(gc):
 def volume(gc): gc.see('playing'); gc.wait(.5); top = loud(gc.sound(.5)[0]); gc.expect(top < 50, f'volume 256 is {top} loud')
 def drive(gc): gc.see('asked: ok 1, the data is there 0, a frame later 1'); gc.see('not asked: ok 1, the data is there 1')
 drive.disc = DISC
-TESTS = {'drive': drive, 'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
+def low_resolution(gc): gc.see(r'Lines: 480\b')
+def swiss(gc): gc.see('Level: not found'); leave(gc)   # without Swiss. tools/test_swiss.py has the rest
+
+TESTS = {'low-resolution': low_resolution, 'swiss': swiss, 'drive': drive, 'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims,
          'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-change': disc_change, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'debugging': debugging}
